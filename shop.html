@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,13 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
- --black:#101010;
- --white:#fff;
- --cream:#f5f4f0;
- --gray:#777;
- --line:#e5e5e5;
- --accent:#b69b66;
+:root{
+--black:#101010;
+--white:#fff;
+--gray:#777;
+--line:#e5e5e5;
+--accent:#c51d28;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,Arial,sans-serif;background:white;color:#111}
@@ -26,115 +26,115 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 
 .announcement{
- background:#101010;color:white;text-align:center;
- padding:11px;font-size:10px;letter-spacing:2px;font-weight:700
+background:#101010;color:white;text-align:center;
+padding:11px;font-size:10px;letter-spacing:2px;font-weight:700
 }
 header{
- height:80px;padding:0 6%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--line);
- position:sticky;top:0;background:#fff;z-index:100
+height:80px;padding:0 6%;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:#fff;z-index:100
 }
 .logo{font-size:35px;font-weight:900;letter-spacing:-2px}
 .logo span{color:var(--accent)}
 nav{display:flex;gap:32px}
 nav a{font-size:11px;font-weight:700;letter-spacing:1px}
-nav a:hover{color:#a18a5e}
+nav a:hover{color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:18px}
 .bag{
- border:0;background:none;display:flex;align-items:center;
- gap:9px;font-size:11px;font-weight:800
+border:0;background:none;display:flex;align-items:center;
+gap:9px;font-size:11px;font-weight:800
 }
 .bag svg{width:23px;height:23px}
 .count{
- background:#111;color:white;width:19px;height:19px;
- display:grid;place-items:center;border-radius:50%;font-size:10px
+background:#111;color:white;width:19px;height:19px;
+display:grid;place-items:center;border-radius:50%;font-size:10px
 }
 .menu{display:none;background:none;border:0;font-size:24px}
 
 .hero{
- background:#101010;color:white;min-height:410px;
- padding:85px 8%;display:flex;align-items:center;
- position:relative;overflow:hidden
+background:#101010;color:white;min-height:410px;
+padding:85px 8%;display:flex;align-items:center;
+position:relative;overflow:hidden
 }
 .hero:after{
- content:"MAX";position:absolute;right:2%;bottom:-70px;
- font-size:clamp(180px,28vw,380px);font-weight:900;
- letter-spacing:-25px;color:#ffffff08;pointer-events:none
+content:"MAX";position:absolute;right:2%;bottom:-70px;
+font-size:clamp(180px,28vw,380px);font-weight:900;
+letter-spacing:-25px;color:#ffffff08;pointer-events:none
 }
 .hero-content{position:relative;z-index:2}
 .kicker{font-size:10px;letter-spacing:4px;font-weight:800;color:var(--accent)}
 .hero h1{
- font-size:clamp(65px,10vw,125px);font-weight:900;
- line-height:.91;letter-spacing:-7px;margin-top:22px
+font-size:clamp(65px,10vw,125px);font-weight:900;
+line-height:.91;letter-spacing:-7px;margin-top:22px
 }
 .hero h1 span{color:var(--accent)}
 .hero p{font-size:13px;line-height:1.9;color:#bbb;max-width:410px;margin-top:25px}
 .hero-btn{
- display:inline-block;background:white;color:#111;padding:15px 26px;
- margin-top:27px;font-size:10px;font-weight:800;letter-spacing:1.5px
+display:inline-block;background:white;color:#111;padding:15px 26px;
+margin-top:27px;font-size:10px;font-weight:800;letter-spacing:1.5px
 }
-.hero-btn:hover{background:var(--accent)}
+.hero-btn:hover{background:var(--accent);color:white}
 
 .features{
- display:grid;grid-template-columns:repeat(3,1fr);
- padding:24px 7%;border-bottom:1px solid var(--line);
- gap:15px;text-align:center
+display:grid;grid-template-columns:repeat(3,1fr);
+padding:24px 7%;border-bottom:1px solid var(--line);
+gap:15px;text-align:center
 }
 .features div{font-size:10px;font-weight:700;letter-spacing:1px}
 .features span{display:block;color:#888;font-size:9px;margin-top:6px;font-weight:400}
 
 .catalogue{padding:75px 7% 100px}
 .heading{
- display:flex;justify-content:space-between;align-items:end;
- margin-bottom:35px;gap:15px
+display:flex;justify-content:space-between;align-items:end;
+margin-bottom:35px;gap:15px
 }
 .heading h2{font-size:34px;font-weight:900;letter-spacing:-1.5px}
 .heading p{font-size:10px;color:#777;letter-spacing:1px}
 
 .toolbar{
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);
- padding-bottom:22px;margin-bottom:25px
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+padding-bottom:22px;margin-bottom:25px
 }
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter{
- background:white;border:1px solid #ddd;padding:11px 16px;
- font-size:9px;font-weight:800;letter-spacing:1px
+background:white;border:1px solid #ddd;padding:11px 16px;
+font-size:9px;font-weight:800;letter-spacing:1px
 }
 .filter.active,.filter:hover{background:#111;color:white;border-color:#111}
 .controls{display:flex;gap:8px}
 .search,.sort{
- border:1px solid #ddd;padding:12px;
- font-size:11px;background:white;outline:none
+border:1px solid #ddd;padding:12px;
+font-size:11px;background:white;outline:none
 }
 .search{width:190px}
 .search:focus,.sort:focus{border-color:#111}
 .count-label{font-size:10px;color:#777;margin-bottom:20px}
 
 .grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:40px 22px
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:40px 22px
 }
 .product{min-width:0}
 .photo{
- height:310px;background:#f1f0ed;position:relative;
- overflow:hidden;display:grid;place-items:center
+height:310px;background:#f1f0ed;position:relative;
+overflow:hidden;display:grid;place-items:center
 }
 .photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
 .product:hover .photo img{transform:scale(1.05)}
 .placeholder{
- width:100%;height:100%;display:grid;place-items:center;
- background:linear-gradient(145deg,#ecebe7,#d9d7d1);
- color:#aaa;font-size:38px;font-weight:900;letter-spacing:-3px
+width:100%;height:100%;display:grid;place-items:center;
+background:linear-gradient(145deg,#ecebe7,#d9d7d1);
+color:#aaa;font-size:38px;font-weight:900;letter-spacing:-3px
 }
 .tag{
- position:absolute;top:13px;left:13px;background:white;
- padding:8px 11px;font-size:9px;font-weight:800;letter-spacing:1px
+position:absolute;top:13px;left:13px;background:white;
+padding:8px 11px;font-size:9px;font-weight:800;letter-spacing:1px
 }
 .video-btn{
- position:absolute;bottom:13px;right:13px;
- background:#111;color:white;border:0;padding:10px 13px;
- font-size:9px;font-weight:700
+position:absolute;bottom:13px;right:13px;
+background:#111;color:white;border:0;padding:10px 13px;
+font-size:9px;font-weight:700
 }
 .info{padding-top:18px}
 .category{font-size:9px;color:#888;letter-spacing:1.5px;font-weight:700}
@@ -145,18 +145,24 @@ nav a:hover{color:#a18a5e}
 .sizes-label{font-size:9px;font-weight:700;margin:17px 0 9px}
 .sizes{display:flex;gap:7px}
 .size{
- width:34px;height:32px;background:white;border:1px solid #ddd;
- font-size:10px
+width:34px;height:32px;background:white;border:1px solid #ddd;
+font-size:10px
 }
 .size.selected,.size:hover{background:#111;color:white;border-color:#111}
+.view-product{
+width:100%;display:block;text-align:center;padding:13px;
+margin-top:16px;border:1px solid #111;background:white;
+color:#111;font-size:10px;font-weight:800;letter-spacing:1.5px
+}
+.view-product:hover{background:var(--accent);color:white;border-color:var(--accent)}
 .add{
- width:100%;margin-top:16px;padding:14px;background:#111;
- color:white;border:1px solid #111;font-size:10px;
- font-weight:800;letter-spacing:1.5px
+width:100%;margin-top:9px;padding:14px;background:#111;
+color:white;border:1px solid #111;font-size:10px;
+font-weight:800;letter-spacing:1.5px
 }
 .add:hover{background:white;color:#111}
 .empty{
- display:none;grid-column:1/-1;text-align:center;padding:60px 10px
+display:none;grid-column:1/-1;text-align:center;padding:60px 10px
 }
 .empty h3{font-size:24px;margin-bottom:10px}
 .empty p{font-size:12px;color:#777}
@@ -167,19 +173,18 @@ footer{background:#101010;color:white;padding:55px 7% 25px}
 .footer-links{display:flex;gap:25px;flex-wrap:wrap}
 .footer-links a{font-size:10px;color:#bbb}
 .copyright{
- border-top:1px solid #333;margin-top:40px;padding-top:20px;
- display:flex;justify-content:space-between;font-size:9px;color:#888
+border-top:1px solid #333;margin-top:40px;padding-top:20px;
+display:flex;justify-content:space-between;font-size:9px;color:#888
 }
 
-/* Cart */
 .overlay{
- display:none;position:fixed;inset:0;background:#0009;z-index:200
+display:none;position:fixed;inset:0;background:#0009;z-index:200
 }
 .overlay.open{display:block}
 .drawer{
- position:fixed;right:-450px;top:0;width:min(420px,100%);
- height:100%;background:white;z-index:201;padding:25px;
- transition:.3s;display:flex;flex-direction:column
+position:fixed;right:-450px;top:0;width:min(420px,100%);
+height:100%;background:white;z-index:201;padding:25px;
+transition:.3s;display:flex;flex-direction:column
 }
 .drawer.open{right:0}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #ddd}
@@ -195,8 +200,8 @@ footer{background:#101010;color:white;padding:55px 7% 25px}
 .checkout{width:100%;background:#111;color:white;border:0;padding:16px;font-size:10px;font-weight:800;letter-spacing:1px}
 .checkout:disabled{opacity:.4}
 .video-modal{
- display:none;position:fixed;inset:0;background:#000e;z-index:300;
- align-items:center;justify-content:center;padding:20px
+display:none;position:fixed;inset:0;background:#000e;z-index:300;
+align-items:center;justify-content:center;padding:20px
 }
 .video-modal.open{display:flex}
 .video-box{background:#111;width:min(750px,100%);padding:15px}
@@ -204,42 +209,43 @@ footer{background:#101010;color:white;padding:55px 7% 25px}
 .close-video{display:block;margin-bottom:12px;padding:9px 14px;border:0;background:white}
 
 @media(max-width:800px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- header{height:68px;padding:0 5%}
- .logo{font-size:30px}
- .menu{display:block}
- nav{
-  display:none;position:absolute;top:68px;left:0;width:100%;
-  background:white;padding:25px;flex-direction:column;gap:23px;
-  border-bottom:1px solid #ddd
- }
- nav.open{display:flex}
- .bag-text{display:none}
- .hero{padding:70px 6%;min-height:350px}
- .hero h1{letter-spacing:-4px}
- .features{padding:20px 4%;gap:7px}
- .features div{font-size:8px}
- .catalogue{padding:55px 5% 75px}
- .heading h2{font-size:26px}
- .heading p{display:none}
- .filters{width:100%}
- .filter{padding:10px 11px;font-size:8px}
- .controls{width:100%}
- .search{width:100%;flex:1;min-width:0}
- .sort{max-width:125px}
- .photo{height:210px}
- .grid{gap:27px 12px}
- .info h3{font-size:13px}
- .description{font-size:10px}
- .size{width:28px;height:29px}
- .add{font-size:9px;padding:12px 5px}
- .copyright{flex-direction:column;gap:12px}
+header{height:68px;padding:0 5%}
+.logo{font-size:30px}
+.menu{display:block}
+nav{
+display:none;position:absolute;top:68px;left:0;width:100%;
+background:white;padding:25px;flex-direction:column;gap:23px;
+border-bottom:1px solid #ddd
+}
+nav.open{display:flex}
+.bag-text{display:none}
+.hero{padding:70px 6%;min-height:350px}
+.hero h1{letter-spacing:-4px}
+.features{padding:20px 4%;gap:7px}
+.features div{font-size:8px}
+.catalogue{padding:55px 5% 75px}
+.heading h2{font-size:26px}
+.heading p{display:none}
+.filters{width:100%}
+.filter{padding:10px 11px;font-size:8px}
+.controls{width:100%}
+.search{width:100%;flex:1;min-width:0}
+.sort{max-width:125px}
+.photo{height:210px}
+.grid{gap:27px 12px}
+.info h3{font-size:13px}
+.description{font-size:10px}
+.size{width:28px;height:29px}
+.add{font-size:9px;padding:12px 5px}
+.view-product{font-size:9px;padding:12px 5px}
+.copyright{flex-direction:column;gap:12px}
 }
 @media(max-width:360px){
- .grid{grid-template-columns:1fr}
- .photo{height:280px}
+.grid{grid-template-columns:1fr}
+.photo{height:280px}
 }
 </style>
 </head>
@@ -247,315 +253,324 @@ footer{background:#101010;color:white;padding:55px 7% 25px}
 <body>
 
 <div class="announcement">
- FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
+FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 </div>
 
 <header>
- <a class="logo" href="index.html">MAX<span>.</span></a>
+<a class="logo" href="index.html">MAX<span>.</span></a>
 
- <nav id="nav">
-  <a href="index.html">HOME</a>
-  <a href="shop.html">MEN'S</a>
-  <a href="#catalogue">SHOP ALL</a>
- </nav>
+<nav id="nav">
+<a href="index.html">HOME</a>
+<a href="shop.html">MEN'S</a>
+<a href="#catalogue">SHOP ALL</a>
+</nav>
 
- <div class="header-actions">
-  <button class="bag" onclick="openBag()" aria-label="Shopping bag">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-    <path d="M5 8h14l1 13H4L5 8Z"/>
-    <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-   </svg>
-   <span class="bag-text">BAG</span>
-   <span class="count" id="bagCount">0</span>
-  </button>
-  <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
- </div>
+<div class="header-actions">
+<button class="bag" onclick="openBag()" aria-label="Shopping bag">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+<path d="M5 8h14l1 13H4L5 8Z"/>
+<path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+</svg>
+<span class="bag-text">BAG</span>
+<span class="count" id="bagCount">0</span>
+</button>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div>
 </header>
 
 <section class="hero">
- <div class="hero-content">
-  <div class="kicker">MAX / MEN'S FOOTWEAR</div>
-  <h1>MADE TO<br><span>MOVE.</span></h1>
-  <p>Step into a new standard of everyday footwear. Discover modern styles designed for confidence, comfort and individuality.</p>
-  <a href="#catalogue" class="hero-btn">EXPLORE THE COLLECTION →</a>
- </div>
+<div class="hero-content">
+<div class="kicker">MAX / MEN'S FOOTWEAR</div>
+<h1>MADE TO<br><span>MOVE.</span></h1>
+<p>Step into a new standard of everyday footwear. Discover modern styles designed for confidence, comfort and individuality.</p>
+<a href="#catalogue" class="hero-btn">EXPLORE THE COLLECTION →</a>
+</div>
 </section>
 
 <section class="features">
- <div>MEN'S ONLY<span>FOOTWEAR COLLECTION</span></div>
- <div>EVERYDAY STYLE<span>MADE FOR MOVEMENT</span></div>
- <div>MAX ORIGINAL<span>MOVE YOUR WAY</span></div>
+<div>MEN'S ONLY<span>FOOTWEAR COLLECTION</span></div>
+<div>EVERYDAY STYLE<span>MADE FOR MOVEMENT</span></div>
+<div>MAX ORIGINAL<span>MOVE YOUR WAY</span></div>
 </section>
 
 <main class="catalogue" id="catalogue">
+<div class="heading">
+<div>
+<div class="kicker">THE COLLECTION</div>
+<h2>Shop All Men's</h2>
+</div>
+<p>FIND YOUR NEXT PAIR.</p>
+</div>
 
- <div class="heading">
-  <div>
-   <div class="kicker">THE COLLECTION</div>
-   <h2>Shop All Men's</h2>
-  </div>
-  <p>FIND YOUR NEXT PAIR.</p>
- </div>
+<div class="toolbar">
+<div class="filters">
+<button class="filter active" onclick="filterProducts('all',this)">ALL</button>
+<button class="filter" onclick="filterProducts('sneakers',this)">SNEAKERS</button>
+<button class="filter" onclick="filterProducts('casual',this)">CASUAL</button>
+<button class="filter" onclick="filterProducts('sports',this)">SPORTS</button>
+<button class="filter" onclick="filterProducts('formal',this)">FORMAL</button>
+</div>
+<div class="controls">
+<input id="search" class="search" placeholder="Search shoes..." oninput="applyFilters()">
+<select class="sort" id="sort" onchange="sortProducts()">
+<option value="default">Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+</div>
+</div>
 
- <div class="toolbar">
-  <div class="filters">
-   <button class="filter active" onclick="filterProducts('all',this)">ALL</button>
-   <button class="filter" onclick="filterProducts('sneakers',this)">SNEAKERS</button>
-   <button class="filter" onclick="filterProducts('casual',this)">CASUAL</button>
-   <button class="filter" onclick="filterProducts('sports',this)">SPORTS</button>
-   <button class="filter" onclick="filterProducts('formal',this)">FORMAL</button>
-  </div>
-  <div class="controls">
-   <input id="search" class="search" placeholder="Search shoes..." oninput="applyFilters()">
-   <select class="sort" id="sort" onchange="sortProducts()">
-    <option value="default">Featured</option>
-    <option value="low">Price: Low to High</option>
-    <option value="high">Price: High to Low</option>
-    <option value="name">Name: A to Z</option>
-   </select>
-  </div>
- </div>
+<div class="count-label" id="resultCount">Showing 3 products</div>
 
- <div class="count-label" id="resultCount">Showing 3 products</div>
+<div class="grid" id="grid">
 
- <div class="grid" id="grid">
+<article class="product" data-category="sneakers" data-name="MAX REDLINE" data-price="1499">
+<div class="photo">
+<div class="placeholder">MAX.</div>
+<span class="tag">FEATURED</span>
+<button class="video-btn" onclick="openVideo('videos/redline.mp4')">▶ VIDEO</button>
+</div>
+<div class="info">
+<div class="category">MEN'S SNEAKERS</div>
+<h3>MAX REDLINE</h3>
+<p class="description">Modern street-inspired everyday sneakers.</p>
+<div class="price-row"><span class="price">₹1,499</span></div>
+<div class="sizes-label">SELECT UK SIZE</div>
+<div class="sizes">
+<button class="size">7</button><button class="size">8</button>
+<button class="size">9</button><button class="size">10</button><button class="size">11</button>
+</div>
+<a class="view-product" href="product.html?id=redline">VIEW PRODUCT →</a>
+<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
+</div>
+</article>
 
-  <article class="product" data-category="sneakers" data-name="MAX REDLINE" data-price="1499">
-   <div class="photo">
-    <div class="placeholder">MAX.</div>
-    <span class="tag">FEATURED</span>
-    <button class="video-btn" onclick="openVideo('videos/redline.mp4')">▶ VIDEO</button>
-   </div>
-   <div class="info">
-    <div class="category">MEN'S SNEAKERS</div>
-    <h3>MAX REDLINE</h3>
-    <p class="description">Modern street-inspired everyday sneakers.</p>
-    <div class="price-row"><span class="price">₹1,499</span></div>
-    <div class="sizes-label">SELECT UK SIZE</div>
-    <div class="sizes">
-     <button class="size">7</button><button class="size">8</button>
-     <button class="size">9</button><button class="size">10</button><button class="size">11</button>
-    </div>
-    <button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-   </div>
-  </article>
+<article class="product" data-category="casual" data-name="MAX SHADOW" data-price="1299">
+<div class="photo">
+<div class="placeholder">MAX.</div>
+<span class="tag">NEW STYLE</span>
+<button class="video-btn" onclick="openVideo('videos/shadow.mp4')">▶ VIDEO</button>
+</div>
+<div class="info">
+<div class="category">MEN'S CASUAL</div>
+<h3>MAX SHADOW</h3>
+<p class="description">Clean everyday style with modern comfort.</p>
+<div class="price-row"><span class="price">₹1,299</span></div>
+<div class="sizes-label">SELECT UK SIZE</div>
+<div class="sizes">
+<button class="size">7</button><button class="size">8</button>
+<button class="size">9</button><button class="size">10</button><button class="size">11</button>
+</div>
+<a class="view-product" href="product.html?id=shadow">VIEW PRODUCT →</a>
+<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
+</div>
+</article>
 
-  <article class="product" data-category="casual" data-name="MAX SHADOW" data-price="1299">
-   <div class="photo">
-    <div class="placeholder">MAX.</div>
-    <span class="tag">NEW STYLE</span>
-    <button class="video-btn" onclick="openVideo('videos/shadow.mp4')">▶ VIDEO</button>
-   </div>
-   <div class="info">
-    <div class="category">MEN'S CASUAL</div>
-    <h3>MAX SHADOW</h3>
-    <p class="description">Clean everyday style with modern comfort.</p>
-    <div class="price-row"><span class="price">₹1,299</span></div>
-    <div class="sizes-label">SELECT UK SIZE</div>
-    <div class="sizes">
-     <button class="size">7</button><button class="size">8</button>
-     <button class="size">9</button><button class="size">10</button><button class="size">11</button>
-    </div>
-    <button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-   </div>
-  </article>
+<article class="product" data-category="sports" data-name="MAX PHOENIX" data-price="1799">
+<div class="photo">
+<div class="placeholder">MAX.</div>
+<span class="tag">SIGNATURE</span>
+<button class="video-btn" onclick="openVideo('videos/phoenix.mp4')">▶ VIDEO</button>
+</div>
+<div class="info">
+<div class="category">MEN'S SPORTS</div>
+<h3>MAX PHOENIX</h3>
+<p class="description">Sport-inspired footwear for everyday movement.</p>
+<div class="price-row"><span class="price">₹1,799</span></div>
+<div class="sizes-label">SELECT UK SIZE</div>
+<div class="sizes">
+<button class="size">7</button><button class="size">8</button>
+<button class="size">9</button><button class="size">10</button><button class="size">11</button>
+</div>
+<a class="view-product" href="product.html?id=phoenix">VIEW PRODUCT →</a>
+<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
+</div>
+</article>
 
-  <article class="product" data-category="sports" data-name="MAX PHOENIX" data-price="1799">
-   <div class="photo">
-    <div class="placeholder">MAX.</div>
-    <span class="tag">SIGNATURE</span>
-    <button class="video-btn" onclick="openVideo('videos/phoenix.mp4')">▶ VIDEO</button>
-   </div>
-   <div class="info">
-    <div class="category">MEN'S SPORTS</div>
-    <h3>MAX PHOENIX</h3>
-    <p class="description">Sport-inspired footwear for everyday movement.</p>
-    <div class="price-row"><span class="price">₹1,799</span></div>
-    <div class="sizes-label">SELECT UK SIZE</div>
-    <div class="sizes">
-     <button class="size">7</button><button class="size">8</button>
-     <button class="size">9</button><button class="size">10</button><button class="size">11</button>
-    </div>
-    <button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-   </div>
-  </article>
-
-  <div class="empty" id="empty">
-   <h3>NO PRODUCTS FOUND</h3>
-   <p>Try another search or category.</p>
-  </div>
-
- </div>
+<div class="empty" id="empty">
+<h3>NO PRODUCTS FOUND</h3>
+<p>Try another search or category.</p>
+</div>
+</div>
 </main>
 
 <footer>
- <div class="footer-top">
-  <div>
-   <a class="logo" href="index.html">MAX<span>.</span></a>
-   <p>Men's footwear.<br>Modern style. Everyday movement.<br>Move Your Way.</p>
-  </div>
-  <div class="footer-links">
-   <a href="index.html">HOME</a>
-   <a href="shop.html">MEN'S COLLECTION</a>
-   <a href="#catalogue">SHOP ALL</a>
-   <a href="mailto:hello@maxfootwear.in">CONTACT</a>
-  </div>
- </div>
- <div class="copyright">
-  <span>© 2026 MAX. ALL RIGHTS RESERVED.</span>
-  <span>MEN'S FOOTWEAR COLLECTION.</span>
- </div>
+<div class="footer-top">
+<div>
+<a class="logo" href="index.html">MAX<span>.</span></a>
+<p>Men's footwear.<br>Modern style. Everyday movement.<br>Move Your Way.</p>
+</div>
+<div class="footer-links">
+<a href="index.html">HOME</a>
+<a href="shop.html">MEN'S COLLECTION</a>
+<a href="#catalogue">SHOP ALL</a>
+<a href="mailto:hello@maxfootwear.in">CONTACT</a>
+</div>
+</div>
+<div class="copyright">
+<span>© 2026 MAX. ALL RIGHTS RESERVED.</span>
+<span>MEN'S FOOTWEAR COLLECTION.</span>
+</div>
 </footer>
 
 <div class="overlay" id="overlay" onclick="closeBag()"></div>
 <aside class="drawer" id="drawer">
- <div class="drawer-head">
-  <h2>YOUR BAG</h2>
-  <button class="close" onclick="closeBag()">×</button>
- </div>
- <div class="cart-items" id="cartItems"></div>
- <div class="cart-bottom">
-  <div class="total"><span>SUBTOTAL</span><span id="total">₹0</span></div>
-  <button class="checkout" id="checkout" onclick="checkout()" disabled>CONTINUE TO CHECKOUT</button>
-  <p style="font-size:10px;color:#888;text-align:center;margin-top:12px">Shipping calculated separately.</p>
- </div>
+<div class="drawer-head">
+<h2>YOUR BAG</h2>
+<button class="close" onclick="closeBag()">×</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-bottom">
+<div class="total"><span>SUBTOTAL</span><span id="total">₹0</span></div>
+<button class="checkout" id="checkout" onclick="checkout()" disabled>CONTINUE TO CHECKOUT</button>
+<p style="font-size:10px;color:#888;text-align:center;margin-top:12px">Shipping calculated separately.</p>
+</div>
 </aside>
 
 <div class="video-modal" id="videoModal" onclick="if(event.target===this)closeVideo()">
- <div class="video-box">
-  <button class="close-video" onclick="closeVideo()">CLOSE ×</button>
-  <video id="video" controls playsinline></video>
- </div>
+<div class="video-box">
+<button class="close-video" onclick="closeVideo()">CLOSE ×</button>
+<video id="video" controls playsinline></video>
+</div>
 </div>
 
 <script>
 let items=[];
-try {
- items=JSON.parse(localStorage.getItem('maxBag'))||[];
- if(!Array.isArray(items))items=[];
-} catch(e){items=[];}
+try{
+items=JSON.parse(localStorage.getItem('maxBag'))||[];
+if(!Array.isArray(items))items=[];
+}catch(e){items=[];}
 
 let active='all';
 
-function format(n){return '₹'+Number(n).toLocaleString('en-IN');}
+function format(n){
+return '₹'+Number(n).toLocaleString('en-IN');
+}
 
 function save(){
- localStorage.setItem('maxBag',JSON.stringify(items));
- updateBag();
+localStorage.setItem('maxBag',JSON.stringify(items));
+updateBag();
 }
 
 function updateBag(){
- document.getElementById('bagCount').textContent=
- items.reduce((s,x)=>s+x.quantity,0);
- let total=items.reduce((s,x)=>s+x.price*x.quantity,0);
- document.getElementById('total').textContent=format(total);
- document.getElementById('checkout').disabled=!items.length;
- renderBag();
+document.getElementById('bagCount').textContent=
+items.reduce((s,x)=>s+(Number(x.quantity)||0),0);
+let total=items.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.quantity)||0),0);
+document.getElementById('total').textContent=format(total);
+document.getElementById('checkout').disabled=!items.length;
+renderBag();
 }
 
 function renderBag(){
- let el=document.getElementById('cartItems');
- if(!items.length){
-  el.innerHTML='<div style="text-align:center;padding:60px 10px;color:#777;font-size:13px">Your bag is empty.</div>';
-  return;
- }
- el.innerHTML=items.map((x,i)=>`
- <div class="cart-item">
-  <div>
-   <h4>${safe(x.name)}</h4>
-   <p>UK Size ${safe(x.size)} · Quantity ${x.quantity}</p>
-   <p>${format(x.price*x.quantity)}</p>
-   <button class="remove" onclick="removeItem(${i})">REMOVE</button>
-  </div>
-  <strong>${format(x.price)}</strong>
- </div>`).join('');
+let el=document.getElementById('cartItems');
+if(!items.length){
+el.innerHTML='<div style="text-align:center;padding:60px 10px;color:#777;font-size:13px">Your bag is empty.</div>';
+return;
+}
+el.innerHTML=items.map((x,i)=>`
+<div class="cart-item">
+<div>
+<h4>${safe(x.name)}</h4>
+<p>UK Size ${safe(x.size)} · Quantity ${Number(x.quantity)||1}</p>
+<p>${format((Number(x.price)||0)*(Number(x.quantity)||1))}</p>
+<button class="remove" onclick="removeItem(${i})">REMOVE</button>
+</div>
+<strong>${format(x.price)}</strong>
+</div>`).join('');
 }
 
 function safe(v){
- return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function addToBag(btn){
- let p=btn.closest('.product');
- let size=p.querySelector('.size.selected');
- if(!size){alert('Please select a shoe size first.');return;}
- let name=p.dataset.name,price=Number(p.dataset.price);
- let existing=items.find(x=>x.name===name&&x.size===size.textContent);
- if(existing)existing.quantity++;
- else items.push({name,price,size:size.textContent,quantity:1});
- save();
- btn.textContent='ADDED ✓';
- setTimeout(()=>btn.textContent='ADD TO BAG +',1000);
+let p=btn.closest('.product');
+let size=p.querySelector('.size.selected');
+if(!size){alert('Please select a shoe size first.');return;}
+let name=p.dataset.name,price=Number(p.dataset.price);
+let existing=items.find(x=>x.name===name&&String(x.size)===size.textContent);
+if(existing)existing.quantity++;
+else items.push({name,price,size:size.textContent,quantity:1});
+save();
+btn.textContent='ADDED ✓';
+setTimeout(()=>btn.textContent='ADD TO BAG +',1000);
 }
 
-function removeItem(i){items.splice(i,1);save();}
+function removeItem(i){
+items.splice(i,1);
+save();
+}
+
 function openBag(){
- document.getElementById('drawer').classList.add('open');
- document.getElementById('overlay').classList.add('open');
+document.getElementById('drawer').classList.add('open');
+document.getElementById('overlay').classList.add('open');
 }
 function closeBag(){
- document.getElementById('drawer').classList.remove('open');
- document.getElementById('overlay').classList.remove('open');
+document.getElementById('drawer').classList.remove('open');
+document.getElementById('overlay').classList.remove('open');
 }
 
 function checkout(){
- alert('Online checkout is not connected yet. Secure ordering will be added in the next step.');
+alert('Online checkout is not connected yet. We will connect secure ordering in the next step.');
 }
 
 document.querySelectorAll('.size').forEach(b=>{
- b.addEventListener('click',()=>{
-  b.parentElement.querySelectorAll('.size').forEach(x=>x.classList.remove('selected'));
-  b.classList.add('selected');
- });
+b.addEventListener('click',()=>{
+b.parentElement.querySelectorAll('.size').forEach(x=>x.classList.remove('selected'));
+b.classList.add('selected');
+});
 });
 
 function filterProducts(cat,btn){
- active=cat;
- document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');
- applyFilters();
+active=cat;
+document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+applyFilters();
 }
 
 function applyFilters(){
- let q=document.getElementById('search').value.toLowerCase().trim();
- let visible=0;
- document.querySelectorAll('.product').forEach(p=>{
-  let matchCat=active==='all'||p.dataset.category===active;
-  let matchText=(p.dataset.name+' '+p.querySelector('.description').textContent).toLowerCase().includes(q);
-  p.style.display=matchCat&&matchText?'':'none';
-  if(matchCat&&matchText)visible++;
- });
- document.getElementById('resultCount').textContent='Showing '+visible+' products';
- document.getElementById('empty').style.display=visible?'none':'block';
+let q=document.getElementById('search').value.toLowerCase().trim();
+let visible=0;
+document.querySelectorAll('.product').forEach(p=>{
+let matchCat=active==='all'||p.dataset.category===active;
+let matchText=(p.dataset.name+' '+p.querySelector('.description').textContent).toLowerCase().includes(q);
+p.style.display=matchCat&&matchText?'':'none';
+if(matchCat&&matchText)visible++;
+});
+document.getElementById('resultCount').textContent='Showing '+visible+' products';
+document.getElementById('empty').style.display=visible?'none':'block';
 }
 
 function sortProducts(){
- let grid=document.getElementById('grid');
- let products=[...grid.querySelectorAll('.product')];
- let mode=document.getElementById('sort').value;
- products.sort((a,b)=>{
-  if(mode==='low')return +a.dataset.price- +b.dataset.price;
-  if(mode==='high')return +b.dataset.price- +a.dataset.price;
-  if(mode==='name')return a.dataset.name.localeCompare(b.dataset.name);
-  return 0;
- });
- products.forEach(p=>grid.insertBefore(p,document.getElementById('empty')));
- applyFilters();
+let grid=document.getElementById('grid');
+let products=[...grid.querySelectorAll('.product')];
+let mode=document.getElementById('sort').value;
+products.sort((a,b)=>{
+if(mode==='low')return +a.dataset.price- +b.dataset.price;
+if(mode==='high')return +b.dataset.price- +a.dataset.price;
+if(mode==='name')return a.dataset.name.localeCompare(b.dataset.name);
+return 0;
+});
+products.forEach(p=>grid.insertBefore(p,document.getElementById('empty')));
+applyFilters();
 }
 
 function openVideo(path){
- let v=document.getElementById('video');
- v.src=path;
- document.getElementById('videoModal').classList.add('open');
- v.play().catch(()=>{});
+let v=document.getElementById('video');
+v.src=path;
+document.getElementById('videoModal').classList.add('open');
+v.play().catch(()=>{});
 }
 function closeVideo(){
- let v=document.getElementById('video');
- v.pause();v.removeAttribute('src');v.load();
- document.getElementById('videoModal').classList.remove('open');
+let v=document.getElementById('video');
+v.pause();
+v.removeAttribute('src');
+v.load();
+document.getElementById('videoModal').classList.remove('open');
 }
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeBag();closeVideo();}
+if(e.key==='Escape'){closeBag();closeVideo();}
 });
 updateBag();
 </script>
