@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,7 +216,7 @@ nav a:hover {color:var(--red)}
 
 .categories {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:1fr;
   gap:18px;
 }
 
@@ -232,12 +231,6 @@ nav a:hover {color:var(--red)}
     #171313;
   position:relative;
   overflow:hidden;
-}
-
-.category:nth-child(2) {
-  background:
-    radial-gradient(circle at 75% 35%,#333333,transparent 50%),
-    #151515;
 }
 
 .category h3 {
@@ -396,6 +389,8 @@ footer {
   color:#aaa;
 }
 
+.footer-links a:hover {color:var(--red)}
+
 .copyright {
   border-top:1px solid #292929;
   padding-top:22px;
@@ -409,6 +404,7 @@ footer {
 @media(max-width:760px) {
   header {padding:0 5%;height:68px}
   .logo {font-size:36px}
+
   nav {
     display:none;
     position:absolute;
@@ -421,22 +417,26 @@ footer {
     gap:25px;
     border-bottom:1px solid #333;
   }
+
   nav.open {display:flex}
   .menu-btn {display:block}
+
   .hero {
     grid-template-columns:1fr;
     text-align:center;
     padding:65px 6% 40px;
   }
+
   .hero h1 {font-size:100px}
   .hero-copy {margin:25px auto 0}
   .hero-art {margin-top:35px}
   .phoenix {max-width:330px}
   .hero-stamp {right:0;bottom:0}
+
   .section {padding:65px 6%}
   .section-heading h2 {font-size:42px}
   .section-heading p {display:none}
-  .categories {grid-template-columns:1fr}
+
   .category {min-height:250px}
   .products {grid-template-columns:1fr 1fr;gap:12px}
   .product-image {height:180px}
@@ -459,11 +459,11 @@ footer {
 </div>
 
 <header>
-  <a href="#" class="logo">MAX<span>.</span></a>
+  <a href="index.html" class="logo">MAX<span>.</span></a>
 
   <nav id="navigation">
-    <a href="#">HOME</a>
-    <a href="#shop">SHOP</a>
+    <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
     <a href="#collections">COLLECTIONS</a>
     <a href="#about">ABOUT MAX</a>
   </nav>
@@ -472,11 +472,12 @@ footer {
     <button class="bag" onclick="showBag()">
       BAG <span id="bagCount">0</span>
     </button>
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
   </div>
 </header>
 
 <main>
+
 <section class="hero">
 
   <div>
@@ -492,14 +493,13 @@ footer {
       Discover a new attitude in everyday movement.
     </p>
 
-    <a href="#shop" class="primary-btn">
+    <a href="shop.html" class="primary-btn">
       EXPLORE COLLECTION →
     </a>
   </div>
 
   <div class="hero-art">
 
-    <!-- Original simplified phoenix emblem -->
     <svg class="phoenix" viewBox="0 0 500 440"
          xmlns="http://www.w3.org/2000/svg">
 
@@ -576,14 +576,7 @@ footer {
       <div class="category-symbol">M</div>
       <h3>MEN'S COLLECTION</h3>
       <p>Everyday essentials. Street attitude.</p>
-      <a href="#shop">EXPLORE MEN →</a>
-    </div>
-
-    <div class="category">
-      <div class="category-symbol">W</div>
-      <h3>WOMEN'S COLLECTION</h3>
-      <p>Make every step count.</p>
-      <a href="#shop">EXPLORE WOMEN →</a>
+      <a href="shop.html">EXPLORE MEN →</a>
     </div>
 
   </div>
@@ -647,7 +640,7 @@ footer {
   <div class="eyebrow">MORE THAN FOOTWEAR</div>
   <h2>MOVE YOUR<br><span>OWN WAY.</span></h2>
   <p>BUILT FOR THE STREETS. MADE TO STAND OUT.</p>
-  <a href="#shop" class="primary-btn">DISCOVER MAX →</a>
+  <a href="shop.html" class="primary-btn">DISCOVER MAX →</a>
 </section>
 
 </main>
@@ -655,13 +648,13 @@ footer {
 <footer>
   <div class="footer-top">
     <div>
-      <a href="#" class="logo">MAX<span>.</span></a>
+      <a href="index.html" class="logo">MAX<span>.</span></a>
       <p>Street culture. Everyday movement.<br>
       A new identity in footwear.</p>
     </div>
 
     <div class="footer-links">
-      <a href="#shop">SHOP</a>
+      <a href="shop.html">SHOP</a>
       <a href="#collections">COLLECTIONS</a>
       <a href="#about">ABOUT</a>
       <a href="mailto:hello@maxfootwear.in">CONTACT</a>
@@ -688,6 +681,13 @@ function comingSoon() {
 function showBag() {
   alert('Your shopping bag will be available when our store launches.');
 }
+
+// Close mobile menu after selecting a navigation link
+document.querySelectorAll('#navigation a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navigation').classList.remove('open');
+  });
+});
 </script>
 
 </body>
