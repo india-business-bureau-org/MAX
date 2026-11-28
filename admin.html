@@ -58,6 +58,7 @@ button{
 .sizes input{width:auto;margin:0}
 #dashboard,#loginBox{display:none}
 #message{margin:15px 0;color:var(--gold);font-size:14px}
+#loginMessage{margin-top:15px;font-size:14px;color:var(--gold)}
 .preview{display:flex;gap:10px;flex-wrap:wrap}
 .preview img{width:90px;height:90px;object-fit:cover;border-radius:8px}
 .product{
@@ -90,119 +91,122 @@ button{
 
 <div class="container">
 
-  <!-- LOGIN -->
-  <section id="loginBox" class="panel">
-    <h1>Welcome Back</h1>
-    <p><small>MAX Store Administration</small></p>
+<section id="loginBox" class="panel">
+  <h1>Welcome Back</h1>
+  <p><small>MAX Store Administration</small></p>
 
-    <label>Admin Email</label>
-    <input type="email" id="loginEmail" placeholder="Your admin email">
+  <label>Admin Email</label>
+  <input type="email" id="loginEmail" placeholder="Your admin email" autocomplete="username">
 
-    <label>Password</label>
-    <input type="password" id="loginPassword" placeholder="Your password">
+  <label>Password</label>
+  <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password">
 
-    <button class="primary" style="width:100%" onclick="login()">
-      Login to Dashboard
+  <button class="primary" id="loginBtn" style="width:100%" onclick="login()">
+    Login to Dashboard
+  </button>
+
+  <div id="loginMessage"></div>
+</section>
+
+<section id="dashboard">
+
+  <div class="panel">
+    <h1>MAX Dashboard</h1>
+    <p><small>Manage your men's footwear collection.</small></p>
+    <h2 id="productCount">0 Products</h2>
+  </div>
+
+  <div class="panel" id="productForm">
+    <h2 id="formTitle">Add New Product</h2>
+
+    <input type="hidden" id="editId">
+
+    <label>Product Name *</label>
+    <input id="name" placeholder="Example: MAX Urban Runner">
+
+    <div class="row">
+      <div>
+        <label>Selling Price (₹) *</label>
+        <input id="price" type="number" min="0" placeholder="1299">
+      </div>
+      <div>
+        <label>Original Price (₹)</label>
+        <input id="originalPrice" type="number" min="0" placeholder="1799">
+      </div>
+    </div>
+
+    <label>Category</label>
+    <select id="category">
+      <option>Men Sneakers</option>
+      <option>Casual Shoes</option>
+      <option>Streetwear Sneakers</option>
+      <option>Sports Shoes</option>
+      <option>Formal Shoes</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="description" placeholder="Describe the shoe material, comfort and features..."></textarea>
+
+    <label>Available Shoe Sizes (UK)</label>
+    <div class="sizes">
+      <label><input type="checkbox" name="size" value="6"> 6</label>
+      <label><input type="checkbox" name="size" value="7"> 7</label>
+      <label><input type="checkbox" name="size" value="8"> 8</label>
+      <label><input type="checkbox" name="size" value="9"> 9</label>
+      <label><input type="checkbox" name="size" value="10"> 10</label>
+      <label><input type="checkbox" name="size" value="11"> 11</label>
+    </div>
+
+    <label>Available Quantity</label>
+    <input id="stock" type="number" min="0" value="1">
+
+    <label>Product Photos (Multiple images)</label>
+    <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+    <div class="preview" id="imagePreview"></div>
+
+    <label>Product Video (Optional)</label>
+    <input id="video" type="file" accept="video/mp4,video/webm">
+
+    <div class="row">
+      <div>
+        <label>Product Status</label>
+        <select id="status">
+          <option value="draft">Draft</option>
+          <option value="active">Active / Published</option>
+          <option value="out_of_stock">Out of Stock</option>
+        </select>
+      </div>
+      <div>
+        <label>Featured Product?</label>
+        <select id="featured">
+          <option value="false">No</option>
+          <option value="true">Yes</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="message"></div>
+
+    <button class="primary" onclick="saveProduct()" id="saveBtn">
+      Publish Product
     </button>
-    <div id="loginMessage"></div>
-  </section>
+    <button class="secondary" onclick="resetForm()">Clear Form</button>
+  </div>
 
-  <!-- DASHBOARD -->
-  <section id="dashboard">
+  <div class="panel">
+    <h2>My Products</h2>
+    <div id="productList">Loading products...</div>
+  </div>
 
-    <div class="panel">
-      <h1>MAX Dashboard</h1>
-      <p><small>Manage your men's footwear collection.</small></p>
-      <h2 id="productCount">0 Products</h2>
-    </div>
-
-    <div class="panel" id="productForm">
-      <h2 id="formTitle">Add New Product</h2>
-
-      <input type="hidden" id="editId">
-
-      <label>Product Name *</label>
-      <input id="name" placeholder="Example: MAX Urban Runner" required>
-
-      <div class="row">
-        <div>
-          <label>Selling Price (₹) *</label>
-          <input id="price" type="number" min="0" placeholder="1299">
-        </div>
-        <div>
-          <label>Original Price (₹)</label>
-          <input id="originalPrice" type="number" min="0" placeholder="1799">
-        </div>
-      </div>
-
-      <label>Category</label>
-      <select id="category">
-        <option>Men Sneakers</option>
-        <option>Casual Shoes</option>
-        <option>Streetwear Sneakers</option>
-        <option>Sports Shoes</option>
-        <option>Formal Shoes</option>
-      </select>
-
-      <label>Description</label>
-      <textarea id="description" placeholder="Describe the shoe material, comfort, design and features..."></textarea>
-
-      <label>Available Shoe Sizes (UK)</label>
-      <div class="sizes">
-        <label><input type="checkbox" name="size" value="6"> 6</label>
-        <label><input type="checkbox" name="size" value="7"> 7</label>
-        <label><input type="checkbox" name="size" value="8"> 8</label>
-        <label><input type="checkbox" name="size" value="9"> 9</label>
-        <label><input type="checkbox" name="size" value="10"> 10</label>
-        <label><input type="checkbox" name="size" value="11"> 11</label>
-      </div>
-
-      <label>Available Quantity</label>
-      <input id="stock" type="number" min="0" value="1">
-
-      <label>Product Photos (Multiple images)</label>
-      <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
-      <div class="preview" id="imagePreview"></div>
-
-      <label>Product Video (Optional)</label>
-      <input id="video" type="file" accept="video/mp4,video/webm">
-
-      <div class="row">
-        <div>
-          <label>Product Status</label>
-          <select id="status">
-            <option value="draft">Draft</option>
-            <option value="active">Active / Published</option>
-            <option value="out_of_stock">Out of Stock</option>
-          </select>
-        </div>
-        <div>
-          <label>Featured Product?</label>
-          <select id="featured">
-            <option value="false">No</option>
-            <option value="true">Yes</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="message"></div>
-
-      <button class="primary" onclick="saveProduct()" id="saveBtn">
-        Publish Product
-      </button>
-      <button class="secondary" onclick="resetForm()">Clear Form</button>
-    </div>
-
-    <div class="panel">
-      <h2>My Products</h2>
-      <div id="productList">Loading products...</div>
-    </div>
-
-  </section>
+</section>
 </div>
 
 <script>
-const SUPABASE_URL = "https://uwvbczcrzkslyotpjiyg.supabase.co/rest/v1/";
+// SUPABASE CONFIGURATION
+// Use Project URL, NOT the REST API URL.
+
+const SUPABASE_URL = "https://uwvbczcrzkslyotpjiyg.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_qjFO9sH7REJAN7Oy5a__Gg_FjYCxtrk";
 
 const client = window.supabase.createClient(
@@ -215,40 +219,69 @@ let existingVideo = null;
 
 const $ = id => document.getElementById(id);
 
-function message(text, color="#d6b477"){
-  $("message").textContent = text;
-  $("message").style.color = color;
+function message(text,color="#d6b477"){
+  $("message").textContent=text;
+  $("message").style.color=color;
+}
+
+function loginMessage(text,color="#d6b477"){
+  $("loginMessage").textContent=text;
+  $("loginMessage").style.color=color;
 }
 
 async function login(){
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  const btn=$("loginBtn");
 
-  $("loginMessage").textContent = "Signing in...";
-
-  const {error} = await client.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error){
-    $("loginMessage").textContent = error.message;
+  if(!email || !password){
+    loginMessage("Please enter your email and password.","#ff7777");
     return;
   }
 
-  await checkSession();
+  btn.disabled=true;
+  btn.textContent="Signing in...";
+  loginMessage("Connecting to MAX Admin...");
+
+  try{
+    const {error}=await client.auth.signInWithPassword({
+      email,password
+    });
+
+    if(error) throw error;
+
+    await checkSession();
+
+  }catch(error){
+    loginMessage(error.message,"#ff7777");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Login to Dashboard";
+  }
 }
 
 async function logout(){
-  await client.auth.signOut();
+  const {error}=await client.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   $("dashboard").style.display="none";
   $("logoutBtn").classList.add("hidden");
   $("loginBox").style.display="block";
 }
 
 async function checkSession(){
-  const {data,error} = await client.auth.getSession();
+  const {data,error}=await client.auth.getSession();
 
-  if(error || !data.session){
+  if(error){
+    loginMessage(error.message,"#ff7777");
+    return;
+  }
+
+  if(!data.session){
     $("loginBox").style.display="block";
     $("dashboard").style.display="none";
     return;
@@ -262,16 +295,16 @@ async function checkSession(){
 }
 
 async function uploadFile(file,folder){
-  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path = folder + "/" + crypto.randomUUID() + "-" + cleanName;
+  const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=folder+"/"+crypto.randomUUID()+"-"+cleanName;
 
-  const {error} = await client.storage
+  const {error}=await client.storage
     .from("max-products")
     .upload(path,file,{upsert:false});
 
   if(error) throw error;
 
-  const {data} = client.storage
+  const {data}=client.storage
     .from("max-products")
     .getPublicUrl(path);
 
@@ -289,16 +322,17 @@ $("images").addEventListener("change",function(){
 });
 
 async function saveProduct(){
+  const btn=$("saveBtn");
+
   try{
     const name=$("name").value.trim();
     const price=Number($("price").value);
 
     if(!name || $("price").value==="" || !Number.isFinite(price) || price<0){
-      message("Please enter a product name and valid price.","#ff7777");
+      message("Enter a product name and valid price.","#ff7777");
       return;
     }
 
-    const btn=$("saveBtn");
     btn.disabled=true;
     btn.textContent="Saving...";
     message("Saving product and uploading files...");
@@ -312,8 +346,7 @@ async function saveProduct(){
       if(file.size>10*1024*1024){
         throw new Error("Each image must be under 10 MB.");
       }
-      const url=await uploadFile(file,"images");
-      images.push(url);
+      images.push(await uploadFile(file,"images"));
     }
 
     let videoUrl=existingVideo;
@@ -333,7 +366,7 @@ async function saveProduct(){
       product_name:name,
       price,
       original_price:$("originalPrice").value
-        ? Number($("originalPrice").value) : null,
+        ?Number($("originalPrice").value):null,
       description:$("description").value.trim(),
       category:$("category").value,
       sizes,
@@ -355,19 +388,22 @@ async function saveProduct(){
 
     if(result.error) throw result.error;
 
-    message(id ? "Product updated successfully!" : "Product saved successfully!","#62d99a");
+    message(id?"Product updated successfully!":"Product saved successfully!","#62d99a");
+
     resetForm();
     await loadProducts();
 
   }catch(error){
     message(error.message,"#ff7777");
   }finally{
-    $("saveBtn").disabled=false;
-    $("saveBtn").textContent="Publish Product";
+    btn.disabled=false;
+    btn.textContent=$("editId").value?"Update Product":"Publish Product";
   }
 }
 
 async function loadProducts(){
+  $("productList").textContent="Loading products...";
+
   const {data,error}=await client.from("products")
     .select("*").order("created_at",{ascending:false});
 
@@ -432,21 +468,24 @@ function editProduct(p){
   $("editId").value=p.id;
   $("name").value=p.product_name;
   $("price").value=p.price;
-  $("originalPrice").value=p.original_price ?? "";
-  $("category").value=p.category || "Men Sneakers";
-  $("description").value=p.description || "";
-  $("stock").value=p.stock ?? 0;
+  $("originalPrice").value=p.original_price??"";
+  $("category").value=p.category||"Men Sneakers";
+  $("description").value=p.description||"";
+  $("stock").value=p.stock??0;
   $("status").value=p.status;
   $("featured").value=String(!!p.featured);
 
-  existingImages=p.images || [];
-  existingVideo=p.video_url || null;
+  existingImages=p.images||[];
+  existingVideo=p.video_url||null;
 
   document.querySelectorAll('input[name="size"]').forEach(el=>{
     el.checked=(p.sizes||[]).includes(el.value);
   });
 
+  $("images").value="";
+  $("video").value="";
   $("imagePreview").innerHTML="";
+
   existingImages.forEach(url=>{
     const img=document.createElement("img");
     img.src=url;
@@ -488,9 +527,11 @@ function resetForm(){
 
   existingImages=[];
   existingVideo=null;
+
   $("imagePreview").innerHTML="";
   $("formTitle").textContent="Add New Product";
   $("saveBtn").textContent="Publish Product";
+  message("");
 }
 
 client.auth.onAuthStateChange((event,session)=>{
