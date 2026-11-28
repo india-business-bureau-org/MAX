@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Checkout | MAX Men's Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Inter,Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:800;letter-spacing:5px;color:#fff;text-decoration:none}
+header a{color:#ddd;text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:45px auto;padding:0 20px}
+h1{font-size:34px;letter-spacing:-1px;margin-bottom:8px}
+.sub{color:#999;font-size:13px;margin-bottom:35px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.panel{background:#181818;border:1px solid #303030;padding:25px;border-radius:12px;margin-bottom:20px}
+h2{font-size:17px;margin:0 0 22px}
+label{display:block;color:#bbb;font-size:12px;margin:0 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#101010;color:#fff;border:1px solid #383838;border-radius:6px;outline:none;font:14px Inter;margin-bottom:17px}
+input:focus,textarea:focus{border-color:#c52d35}
+textarea{min-height:75px;resize:vertical}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.payment{border:1px solid #383838;padding:16px;border-radius:8px;margin-bottom:12px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.payment input{width:auto;margin:0;accent-color:#c52d35}
+.payment strong{font-size:14px}
+.payment small{display:block;color:#999;margin-top:5px;font-size:11px}
+.payment:has(input:checked){border-color:#c52d35;background:#211719}
+button{width:100%;padding:16px;border:0;border-radius:6px;background:#c52d35;color:#fff;font-weight:700;letter-spacing:1px;cursor:pointer;font-size:13px}
+button:hover{background:#a91f28}
+.secondary{background:#292929;margin-top:10px}
+.secondary:hover{background:#383838}
+.item{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #303030;font-size:13px}
+.item small{display:block;color:#999;margin-top:6px}
+.total{display:flex;justify-content:space-between;margin-top:20px;font-size:18px;font-weight:700}
+.note{font-size:11px;color:#999;line-height:1.7;margin-top:15px}
+.contact{margin-top:25px;text-align:center;color:#aaa;font-size:13px}
+.contact a{color:#fff}
+footer{text-align:center;padding:35px;color:#777;font-size:11px}
+.hidden{display:none}
+@media(max-width:750px){.layout{grid-template-columns:1fr}main{margin:28px auto}h1{font-size:28px}.panel{padding:19px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<header>
+<a class="logo" href="index.html">MAX</a>
+<a href="shop.html">← CONTINUE SHOPPING</a>
+</header>
+
+<main>
+<h1>CHECKOUT</h1>
+<p class="sub">Complete your details to place your order.</p>
+
+<div class="layout">
+<section>
+<div class="panel">
+<h2>01 — CONTACT INFORMATION</h2>
+
+<label>Full Name *</label>
+<input id="name" placeholder="Your full name" autocomplete="name">
+
+<div class="fields">
+<div>
+<label>Mobile Number *</label>
+<input id="mobile" type="tel" placeholder="10-digit number" maxlength="10" autocomplete="tel">
+</div>
+<div>
+<label>Email (Optional)</label>
+<input id="email" type="email" placeholder="Your email" autocomplete="email">
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>02 — DELIVERY ADDRESS</h2>
+<label>House / Street / Area *</label>
+<textarea id="address" placeholder="Complete delivery address" autocomplete="street-address"></textarea>
+
+<div class="fields">
+<div>
+<label>City *</label>
+<input id="city" placeholder="City" autocomplete="address-level2">
+</div>
+<div>
+<label>State *</label>
+<input id="state" placeholder="State" autocomplete="address-level1">
+</div>
+</div>
+
+<label>PIN Code *</label>
+<input id="pincode" type="text" maxlength="6" placeholder="6-digit PIN code" autocomplete="postal-code">
+</div>
+
+<div class="panel">
+<h2>03 — PAYMENT METHOD</h2>
+
+<label class="payment">
+<input type="radio" name="payment" value="COD" checked>
+<span><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></span>
+</label>
+
+<label class="payment">
+<input type="radio" name="payment" value="UPI">
+<span><strong>Google Pay / PhonePe / UPI</strong><small>Pay using your preferred UPI app.</small></span>
+</label>
+
+<button id="placeOrder" onclick="placeOrder()">PLACE ORDER ON WHATSAPP</button>
+<button class="secondary hidden" id="payButton" onclick="payUPI()">PAY WITH UPI</button>
+
+<p class="note">For UPI orders, complete the payment in your UPI app, then return here and send your order details on WhatsApp. Your order will be confirmed after payment verification.</p>
+</div>
+</section>
+
+<aside>
+<div class="panel">
+<h2>YOUR ORDER</h2>
+<div id="items"></div>
+<div class="total">
+<span>Total</span>
+<span id="total">₹0</span>
+</div>
+<p class="note">Delivery charges, if applicable, will be confirmed before dispatch.</p>
+</div>
+
+<div class="panel">
+<h2>NEED HELP?</h2>
+<p style="font-size:13px;color:#aaa;line-height:1.8">Questions about sizing, delivery or your order? Contact MAX support directly.</p>
+<a href="https://wa.me/917528826377" target="_blank" style="text-decoration:none">
+<button class="secondary">CONTACT US ON WHATSAPP</button>
+</a>
+<p class="note">WhatsApp: +91 75288 26377</p>
+</div>
+</aside>
+</div>
+</main>
+
+<footer>© 2026 MAX — MEN'S FOOTWEAR. ALL RIGHTS RESERVED.</footer>
+
+<script>
+const UPI_ID = "7528826377@slc";
+const WHATSAPP = "917528826377";
+
+let bag = [];
+try {
+  bag = JSON.parse(localStorage.getItem("maxBag") || "[]");
+  if (!Array.isArray(bag)) bag = [];
+} catch(e) {
+  bag = [];
+}
+
+const money = value => "₹" + Number(value || 0).toLocaleString("en-IN");
+
+function getTotal() {
+  return bag.reduce((sum, item) =>
+    sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
+}
+
+function renderOrder() {
+  const container = document.getElementById("items");
+
+  if (!bag.length) {
+    container.innerHTML = '<p style="color:#aaa">Your bag is empty. <a href="shop.html" style="color:white">Shop now</a></p>';
+    document.getElementById("placeOrder").disabled = true;
+    document.getElementById("placeOrder").style.opacity = ".4";
+    return;
+  }
+
+  container.innerHTML = bag.map(item => `
+    <div class="item">
+      <div>
+        <strong>${escapeHTML(item.name || "MAX Product")}</strong>
+        <small>Size: ${escapeHTML(String(item.size || "Not selected"))} · Qty: ${Number(item.quantity) || 1}</small>
+      </div>
+      <strong>${money((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong>
+    </div>
+  `).join("");
+
+  document.getElementById("total").textContent = money(getTotal());
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
+
+document.querySelectorAll('input[name="payment"]').forEach(input => {
+  input.addEventListener("change", updatePayment);
+});
+
+function updatePayment() {
+  const method = document.querySelector('input[name="payment"]:checked').value;
+  document.getElementById("placeOrder").classList.toggle("hidden", method === "UPI");
+  document.getElementById("payButton").classList.toggle("hidden", method !== "UPI");
+}
+
+function getCustomer() {
+  const customer = {
+    name: document.getElementById("name").value.trim(),
+    mobile: document.getElementById("mobile").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    state: document.getElementById("state").value.trim(),
+    pincode: document.getElementById("pincode").value.trim()
+  };
+
+  if (!bag.length) {
+    alert("Your shopping bag is empty.");
+    return null;
+  }
+
+  if (!customer.name || !/^[6-9]\d{9}$/.test(customer.mobile) ||
+      !customer.address || !customer.city || !customer.state ||
+      !/^\d{6}$/.test(customer.pincode)) {
+    alert("Please enter your name, valid 10-digit mobile number and complete delivery address.");
+    return null;
+  }
+
+  return customer;
+}
+
+function createMessage(customer, paymentStatus) {
+  const orderLines = bag.map(item =>
+    `${item.name} | Size: ${item.size || "N/A"} | Qty: ${item.quantity || 1} | ${money((Number(item.price)||0)*(Number(item.quantity)||1))}`
+  ).join("\n");
+
+  return `Hello MAX! I want to place an order.
+
+CUSTOMER DETAILS
+Name: ${customer.name}
+Mobile: ${customer.mobile}
+Email: ${customer.email || "Not provided"}
+
+DELIVERY ADDRESS
+${customer.address}
+${customer.city}, ${customer.state} - ${customer.pincode}
+
+ORDER DETAILS
+${orderLines}
+
+TOTAL: ${money(getTotal())}
+
+PAYMENT METHOD: ${paymentStatus}
+
+Please confirm my order.`;
+}
+
+function sendWhatsApp(message) {
+  window.open(
+    "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function placeOrder() {
+  const customer = getCustomer();
+  if (!customer) return;
+
+  const message = createMessage(customer, "Cash on Delivery — requested");
+  sendWhatsApp(message);
+}
+
+function payUPI() {
+  const customer = getCustomer();
+  if (!customer) return;
+
+  const amount = getTotal().toFixed(2);
+  if (Number(amount) <= 0) {
+    alert("Invalid order total.");
+    return;
+  }
+
+  const upiLink =
+    "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
+    "&pn=" + encodeURIComponent("MAX Men's Footwear") +
+    "&am=" + encodeURIComponent(amount) +
+    "&cu=INR&tn=" + encodeURIComponent("MAX footwear order");
+
+  window.location.href = upiLink;
+
+  // Customer returns to this page and clicks the confirmation option below.
+  document.getElementById("payButton").textContent = "I HAVE PAID — SEND ORDER";
+  document.getElementById("payButton").onclick = function() {
+    sendWhatsApp(createMessage(customer, "UPI — customer reports payment made; verify receipt"));
+  };
+}
+
+renderOrder();
+</script>
+</body>
+</html>
