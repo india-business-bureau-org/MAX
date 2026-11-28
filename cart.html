@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Your Bag | MAX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:#111;background:#fff}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+:root{--red:#c51d28;--black:#101010;--line:#e8e8e8}
+.announcement{background:#101010;color:white;text-align:center;padding:11px;font-size:10px;font-weight:700;letter-spacing:2px}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:34px;font-weight:900;letter-spacing:-2px}
+.logo span{color:var(--red)}
+.back{font-size:10px;font-weight:800;letter-spacing:1px}
+main{max-width:1100px;margin:auto;padding:55px 5% 100px}
+.heading{margin-bottom:35px}
+.heading small{color:var(--red);font-size:10px;font-weight:800;letter-spacing:3px}
+h1{font-size:42px;font-weight:900;letter-spacing:-2px;margin-top:10px}
+.layout{display:grid;grid-template-columns:1.5fr .8fr;gap:45px}
+.cart-list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:125px 1fr auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.photo{width:125px;height:125px;background:#eee;display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font-size:25px;font-weight:900;color:#aaa}
+.name{font-size:15px;font-weight:800}
+.meta{font-size:11px;color:#888;margin-top:9px;line-height:1.8}
+.item-price{font-size:14px;font-weight:800;text-align:right}
+.quantity{display:flex;align-items:center;border:1px solid #ddd;width:max-content;margin-top:15px}
+.quantity button{width:32px;height:30px;border:0;background:white;font-size:16px}
+.quantity span{width:30px;text-align:center;font-size:11px}
+.remove{border:0;background:none;color:#b33;font-size:9px;font-weight:800;margin-top:13px}
+.summary{background:#f7f7f7;padding:28px;height:max-content}
+.summary h2{font-size:19px;font-weight:900;margin-bottom:25px}
+.line{display:flex;justify-content:space-between;font-size:12px;margin:17px 0;color:#555}
+.total{border-top:1px solid #ddd;padding-top:20px;margin-top:22px;color:#111;font-size:16px;font-weight:900}
+.note{font-size:10px;color:#888;line-height:1.8;margin-top:20px}
+.checkout{width:100%;background:#111;color:white;border:0;padding:17px;margin-top:22px;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.checkout:hover{background:var(--red)}
+.continue{display:block;text-align:center;margin-top:20px;font-size:10px;font-weight:800;letter-spacing:1px}
+.empty{text-align:center;padding:75px 15px}
+.empty h2{font-size:26px;font-weight:900}
+.empty p{font-size:12px;color:#888;margin-top:12px}
+.shop{display:inline-block;background:#111;color:white;padding:15px 24px;margin-top:25px;font-size:10px;font-weight:800}
+footer{background:#101010;color:#999;text-align:center;padding:30px;font-size:10px;letter-spacing:1px}
+@media(max-width:750px){
+header{padding:0 5%;height:65px}
+.logo{font-size:29px}
+main{padding:35px 5% 70px}
+h1{font-size:34px}
+.layout{grid-template-columns:1fr;gap:30px}
+.item{grid-template-columns:90px 1fr auto;gap:12px}
+.photo{width:90px;height:100px}
+.name{font-size:12px}
+.item-price{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="announcement">MAX MEN'S COLLECTION · MOVE YOUR WAY</div>
+
+<header>
+<a class="logo" href="index.html">MAX<span>.</span></a>
+<a class="back" href="shop.html">← CONTINUE SHOPPING</a>
+</header>
+
+<main>
+<div class="heading">
+<small>MAX / YOUR SELECTION</small>
+<h1>YOUR BAG<span style="color:#c51d28">.</span></h1>
+</div>
+
+<div id="cartContent"></div>
+</main>
+
+<footer>© 2026 MAX. ALL RIGHTS RESERVED.</footer>
+
+<script>
+function money(n){
+ return "₹"+Number(n||0).toLocaleString("en-IN");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function getBag(){
+ try{
+  const data=JSON.parse(localStorage.getItem("maxBag"))||[];
+  return Array.isArray(data)?data:[];
+ }catch(e){return [];}
+}
+
+function saveBag(bag){
+ localStorage.setItem("maxBag",JSON.stringify(bag));
+ render();
+}
+
+function render(){
+ const bag=getBag();
+ const content=document.getElementById("cartContent");
+
+ if(!bag.length){
+  content.innerHTML=`
+   <div class="empty">
+    <h2>YOUR BAG IS EMPTY.</h2>
+    <p>Looks like you haven't found your perfect pair yet.</p>
+    <a class="shop" href="shop.html">EXPLORE MAX COLLECTION →</a>
+   </div>`;
+  return;
+ }
+
+ const subtotal=bag.reduce((sum,item)=>
+  sum+(Number(item.price)||0)*(Number(item.quantity)||1),0);
+
+ content.innerHTML=`
+ <div class="layout">
+  <section class="cart-list">
+   ${bag.map((item,index)=>`
+    <article class="item">
+     <div class="photo"><span>MAX.</span></div>
+     <div>
+      <div class="name">${escapeHTML(item.name)}</div>
+      <div class="meta">
+       UK SIZE: ${escapeHTML(item.size)}<br>
+       PRICE: ${money(item.price)}
+      </div>
+      <div class="quantity">
+       <button onclick="changeQty(${index},-1)">−</button>
+       <span>${Number(item.quantity)||1}</span>
+       <button onclick="changeQty(${index},1)">+</button>
+      </div>
+      <button class="remove" onclick="removeItem(${index})">REMOVE ITEM ×</button>
+     </div>
+     <div class="item-price">
+      ${money(Number(item.price)*Number(item.quantity))}
+     </div>
+    </article>
+   `).join("")}
+  </section>
+
+  <aside class="summary">
+   <h2>ORDER SUMMARY</h2>
+   <div class="line">
+    <span>Subtotal</span><strong>${money(subtotal)}</strong>
+   </div>
+   <div class="line">
+    <span>Shipping</span><span>Calculated at checkout</span>
+   </div>
+   <div class="line total">
+    <span>TOTAL</span><span>${money(subtotal)}</span>
+   </div>
+   <p class="note">
+    Shipping charges and final order details will be confirmed before payment.
+   </p>
+   <button class="checkout" onclick="goCheckout()">PROCEED TO CHECKOUT →</button>
+   <a class="continue" href="shop.html">CONTINUE SHOPPING</a>
+  </aside>
+ </div>`;
+}
+
+function changeQty(index,change){
+ const bag=getBag();
+ if(!bag[index])return;
+
+ const next=Number(bag[index].quantity||1)+change;
+
+ if(next<1){
+  removeItem(index);
+  return;
+ }
+
+ bag[index].quantity=next;
+ saveBag(bag);
+}
+
+function removeItem(index){
+ const bag=getBag();
+ bag.splice(index,1);
+ saveBag(bag);
+}
+
+function goCheckout(){
+ if(!getBag().length)return;
+ location.href="checkout.html";
+}
+
+render();
+</script>
+</body>
+</html>
