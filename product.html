@@ -1,322 +1,315 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>MAX | Product Details</title>
-<meta name="description" content="Discover premium men's footwear at MAX.">
-
+<title>MAX — Product Details</title>
+<meta name="description" content="Discover MAX men's footwear.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,Arial,sans-serif;color:#111;background:#fff}
-a{text-decoration:none;color:inherit}
+a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-:root{--red:#d71920;--black:#101010;--gray:#777;--line:#e8e8e8}
-
-.announcement{background:#111;color:white;text-align:center;padding:11px;font-size:9px;letter-spacing:2px;font-weight:700}
-
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:20}
-.logo{font-size:35px;font-weight:900;letter-spacing:-2px}
+:root{--red:#c51d28;--black:#101010;--line:#e8e8e8}
+.announcement{background:#101010;color:white;text-align:center;padding:11px;font-size:10px;font-weight:700;letter-spacing:2px}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:34px;font-weight:900;letter-spacing:-2px}
 .logo span{color:var(--red)}
-nav{display:flex;gap:30px}
-nav a{font-size:10px;font-weight:800;letter-spacing:1px}
-.actions{display:flex;align-items:center;gap:18px}
-.bag{border:0;background:none;font-weight:800;font-size:11px}
-.count{display:inline-grid;place-items:center;background:#111;color:white;width:20px;height:20px;border-radius:50%;margin-left:5px}
-.menu{display:none;border:0;background:none;font-size:23px}
-
-.breadcrumb{padding:22px 7%;font-size:10px;color:#888}
-.breadcrumb a{color:#111;font-weight:700}
-
-.product-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:7%;padding:15px 7% 90px;max-width:1500px;margin:auto}
-
+.header-link{font-size:10px;font-weight:800;letter-spacing:1px}
+main{max-width:1200px;margin:auto;padding:45px 5% 90px}
+.breadcrumb{font-size:10px;color:#888;margin-bottom:35px}
+.product-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:65px}
 .gallery{min-width:0}
-.main-image{height:570px;background:#f1f0ed;display:grid;place-items:center;position:relative;overflow:hidden}
-.main-image img{width:100%;height:100%;object-fit:cover}
-.image-placeholder{font-size:80px;font-weight:900;letter-spacing:-7px;color:#aaa}
-.gallery-label{position:absolute;top:18px;left:18px;background:white;padding:9px 13px;font-size:9px;font-weight:800;letter-spacing:1px}
-.thumbnails{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:13px}
-.thumb{height:110px;background:#f1f0ed;border:1px solid transparent;display:grid;place-items:center;color:#aaa;font-size:23px;font-weight:900}
-.thumb.active{border-color:#111}
-.thumb button{width:100%;height:100%;border:0;background:transparent;font-size:inherit;color:inherit}
-
-.details{padding-top:15px}
-.kicker{font-size:10px;letter-spacing:3px;font-weight:800;color:var(--red)}
-.details h1{font-size:43px;letter-spacing:-2px;font-weight:900;margin-top:17px}
-.subtitle{font-size:13px;color:#777;margin-top:10px;line-height:1.8}
-.price{font-size:25px;font-weight:900;margin-top:25px}
-.tax{font-size:10px;color:#888;margin-top:6px}
-
-.divider{height:1px;background:var(--line);margin:27px 0}
-.size-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800}
-.size-guide{font-size:10px;text-decoration:underline;color:#777}
-.sizes{display:flex;gap:10px;margin-top:17px}
-.size{width:52px;height:48px;background:white;border:1px solid #ddd;font-size:12px;font-weight:700}
-.size:hover,.size.active{background:#111;color:white;border-color:#111}
-
-.error{font-size:11px;color:var(--red);margin-top:10px;display:none}
-.add{width:100%;padding:19px;background:#111;color:white;border:1px solid #111;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:25px}
+.main-photo{height:510px;background:#f0efec;display:grid;place-items:center;overflow:hidden;position:relative}
+.main-photo img{width:100%;height:100%;object-fit:cover}
+.main-photo .placeholder{font-size:65px;font-weight:900;color:#aaa}
+.thumbnails{display:flex;gap:12px;margin-top:13px;flex-wrap:wrap}
+.thumb{width:78px;height:78px;border:1px solid #ddd;background:#f0efec;padding:0;overflow:hidden}
+.thumb.active{border:2px solid #111}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb-video{font-size:10px;font-weight:800}
+.details{padding-top:12px}
+.kicker{font-size:10px;color:var(--red);font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-2px;margin-top:14px;line-height:1.1}
+.description{font-size:13px;color:#777;line-height:1.9;margin-top:17px}
+.price-row{display:flex;align-items:center;gap:12px;margin-top:25px}
+.price{font-size:27px;font-weight:900}
+.original{font-size:15px;color:#999}
+.stock{font-size:10px;color:#28875a;font-weight:700;margin-top:13px}
+.divider{border:0;border-top:1px solid var(--line);margin:25px 0}
+.label{font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:13px}
+.sizes{display:flex;gap:9px;flex-wrap:wrap}
+.size{width:46px;height:43px;background:white;border:1px solid #ddd;font-size:12px}
+.size.selected,.size:hover{background:#111;color:white;border-color:#111}
+.quantity{display:flex;align-items:center;border:1px solid #ddd;width:max-content;margin-top:25px}
+.quantity button{border:0;background:white;width:40px;height:40px;font-size:19px}
+.quantity span{width:35px;text-align:center;font-size:12px;font-weight:700}
+.add{width:100%;background:#111;color:white;border:1px solid #111;padding:18px;margin-top:22px;font-size:11px;font-weight:800;letter-spacing:1.5px}
 .add:hover{background:var(--red);border-color:var(--red)}
-
-.buy-info{display:grid;gap:18px;margin-top:28px}
-.info-row{display:flex;gap:15px;align-items:center}
-.info-icon{width:35px;height:35px;background:#f4f4f4;display:grid;place-items:center;font-size:15px}
-.info-row strong{font-size:10px;display:block}
-.info-row span{font-size:10px;color:#888;display:block;margin-top:5px}
-
-.description h3{font-size:12px;letter-spacing:1px;margin-bottom:12px}
-.description p{font-size:12px;color:#777;line-height:2}
-
-.video-section{margin-top:30px}
-.video-section button{width:100%;padding:17px;background:#f2f2f2;border:0;font-size:10px;font-weight:800;letter-spacing:1px}
-
-footer{background:#101010;color:white;padding:50px 7% 25px}
-.footer-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-.footer-top p{font-size:11px;color:#999;line-height:2;margin-top:12px}
-.footer-links{display:flex;gap:25px;flex-wrap:wrap}
-.footer-links a{font-size:10px;color:#bbb}
-.copyright{border-top:1px solid #333;margin-top:35px;padding-top:20px;color:#888;font-size:9px}
-
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:15px 23px;font-size:11px;z-index:50;display:none}
-
-@media(max-width:800px){
-.product-layout{grid-template-columns:1fr;gap:35px;padding:10px 5% 65px}
-.main-image{height:480px}
-.details{padding-top:0}
-}
-@media(max-width:650px){
+.add:disabled{opacity:.4;cursor:not-allowed}
+.buy-note{font-size:10px;color:#888;text-align:center;margin-top:14px;line-height:1.8}
+.video-wrap{margin-top:35px}
+.video-wrap video{width:100%;max-height:450px;background:#111}
+.status{text-align:center;padding:100px 15px;color:#777;font-size:13px}
+.status h2{color:#111;margin-bottom:12px;font-size:25px}
+.back{display:inline-block;margin-top:20px;background:#111;color:white;padding:14px 22px;font-size:10px;font-weight:800}
+footer{background:#101010;color:#aaa;text-align:center;padding:30px;font-size:10px;letter-spacing:1px}
+@media(max-width:750px){
 header{height:65px;padding:0 5%}
-.logo{font-size:30px}
-nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:white;flex-direction:column;gap:22px;border-bottom:1px solid #ddd}
-nav.open{display:flex}
-.menu{display:block}
-.breadcrumb{padding:17px 5%}
-.main-image{height:350px}
-.image-placeholder{font-size:65px}
-.details h1{font-size:34px}
-.size{flex:1;width:auto}
-.thumbnails .thumb{height:75px}
+.logo{font-size:29px}
+main{padding:25px 5% 65px}
+.product-layout{grid-template-columns:1fr;gap:30px}
+.main-photo{height:auto;aspect-ratio:1/1}
+.details{padding-top:0}
+h1{font-size:34px}
 }
 </style>
 </head>
 
 <body>
-
-<div class="announcement">MAX MEN'S FOOTWEAR · MOVE YOUR WAY</div>
+<div class="announcement">MAX MEN'S COLLECTION · MOVE YOUR WAY</div>
 
 <header>
 <a class="logo" href="index.html">MAX<span>.</span></a>
-
-<nav id="nav">
-<a href="index.html">HOME</a>
-<a href="shop.html">MEN'S COLLECTION</a>
-<a href="shop.html">SHOP ALL</a>
-</nav>
-
-<div class="actions">
-<button class="bag" onclick="showBag()">BAG <span class="count" id="bagCount">0</span></button>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
-</div>
+<a class="header-link" href="shop.html">← BACK TO SHOP</a>
 </header>
 
-<div class="breadcrumb">
-<a href="index.html">HOME</a> / <a href="shop.html">MEN'S COLLECTION</a> / PRODUCT
-</div>
-
-<main class="product-layout">
-
-<section class="gallery">
-<div class="main-image">
-<div class="image-placeholder" id="placeholder">MAX.</div>
-<img id="mainPhoto" src="" alt="MAX footwear product" style="display:none">
-<span class="gallery-label">MAX ORIGINAL</span>
-</div>
-
-<div class="thumbnails">
-<div class="thumb active"><button onclick="showPlaceholder()">01</button></div>
-<div class="thumb"><button onclick="showPlaceholder()">02</button></div>
-<div class="thumb"><button onclick="showPlaceholder()">03</button></div>
-<div class="thumb"><button onclick="showVideo()">▶</button></div>
-</div>
-
-<div class="video-section">
-<button onclick="showVideo()">▶ VIEW PRODUCT VIDEO</button>
-</div>
-</section>
-
-<section class="details">
-<div class="kicker">MAX / MEN'S FOOTWEAR</div>
-
-<h1 id="productName">MAX REDLINE</h1>
-<p class="subtitle" id="productDescription">Modern street-inspired everyday sneakers. Designed for confidence, comfort and individuality.</p>
-
-<div class="price" id="productPrice">₹1,499</div>
-<div class="tax">Inclusive of applicable taxes</div>
-
-<div class="divider"></div>
-
-<div class="size-heading">
-<span>SELECT SIZE (UK)</span>
-<span class="size-guide">SIZE GUIDE</span>
-</div>
-
-<div class="sizes">
-<button class="size" onclick="selectSize(this)">7</button>
-<button class="size" onclick="selectSize(this)">8</button>
-<button class="size" onclick="selectSize(this)">9</button>
-<button class="size" onclick="selectSize(this)">10</button>
-<button class="size" onclick="selectSize(this)">11</button>
-</div>
-
-<div class="error" id="sizeError">Please select your shoe size.</div>
-
-<button class="add" onclick="addToBag()">ADD TO BAG +</button>
-
-<div class="buy-info">
-<div class="info-row">
-<div class="info-icon">🚚</div>
-<div><strong>DELIVERY INFORMATION</strong><span>Delivery availability confirmed at checkout.</span></div>
-</div>
-<div class="info-row">
-<div class="info-icon">↩</div>
-<div><strong>RETURNS & EXCHANGES</strong><span>Contact our team for return and exchange assistance.</span></div>
-</div>
-<div class="info-row">
-<div class="info-icon">✓</div>
-<div><strong>MAX QUALITY</strong><span>Everyday footwear. Modern attitude.</span></div>
-</div>
-</div>
-
-<div class="divider"></div>
-
-<div class="description">
-<h3>PRODUCT DETAILS</h3>
-<p id="longDescription">The MAX REDLINE brings modern street-inspired style to everyday footwear. A versatile design made for your everyday movement. Move Your Way.</p>
-</div>
-</section>
-
+<main>
+<div class="breadcrumb"><a href="index.html">HOME</a> / <a href="shop.html">MEN'S COLLECTION</a> / PRODUCT</div>
+<div id="content" class="status">LOADING MAX PRODUCT...</div>
 </main>
 
-<footer>
-<div class="footer-top">
-<div>
-<a class="logo" href="index.html">MAX<span>.</span></a>
-<p>Men's footwear.<br>Modern style. Everyday movement.<br>Move Your Way.</p>
-</div>
-<div class="footer-links">
-<a href="index.html">HOME</a>
-<a href="shop.html">SHOP</a>
-<a href="mailto:hello@maxfootwear.in">CONTACT</a>
-</div>
-</div>
-<div class="copyright">© 2026 MAX. ALL RIGHTS RESERVED.</div>
-</footer>
-
-<div class="toast" id="toast">Added to your bag ✓</div>
+<footer>© 2026 MAX. ALL RIGHTS RESERVED.</footer>
 
 <script>
-const params=new URLSearchParams(location.search);
+const SUPABASE_URL="https://uwvbczcrzkslyotpjiyg.supabase.co";
+const SUPABASE_KEY="sb_publishable_qjFO9sH7REJAN7Oy5a__Gg_FjYCxtrk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const products={
-"redline":{
-name:"MAX REDLINE",
-price:1499,
-description:"Modern street-inspired everyday sneakers.",
-long:"The MAX REDLINE brings modern street-inspired style to everyday footwear. A versatile design made for your everyday movement."
-},
-"shadow":{
-name:"MAX SHADOW",
-price:1299,
-description:"Clean everyday style with modern comfort.",
-long:"The MAX SHADOW is designed for a clean everyday look, combining versatile styling with a modern attitude."
-},
-"phoenix":{
-name:"MAX PHOENIX",
-price:1799,
-description:"Sport-inspired footwear for everyday movement.",
-long:"The MAX PHOENIX takes inspiration from sports styling and everyday movement."
-}
-};
+const content=document.getElementById("content");
+const productId=new URLSearchParams(location.search).get("id");
 
-const key=params.get("id")||"redline";
-const product=products[key]||products.redline;
+let product=null;
 let selectedSize="";
+let quantity=1;
+let images=[];
 
-document.getElementById("productName").textContent=product.name;
-document.getElementById("productPrice").textContent=format(product.price);
-document.getElementById("productDescription").textContent=product.description;
-document.getElementById("longDescription").textContent=product.long;
-
-function format(n){
-return "₹"+Number(n).toLocaleString("en-IN");
+function safeUrl(url){
+  try{
+    const u=new URL(url);
+    return u.protocol==="https:"?u.href:"";
+  }catch(e){return "";}
+}
+function money(value){
+  return "₹"+Number(value||0).toLocaleString("en-IN");
+}
+function esc(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function selectSize(btn){
-document.querySelectorAll(".size").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
-selectedSize=btn.textContent;
-document.getElementById("sizeError").style.display="none";
+async function loadProduct(){
+  if(!productId){
+    showError("Product not found","Please select a product from our collection.");
+    return;
+  }
+
+  try{
+    const {data,error}=await db
+      .from("products")
+      .select("*")
+      .eq("id",productId)
+      .eq("status","active")
+      .single();
+
+    if(error) throw error;
+    if(!data) throw new Error("This product is unavailable.");
+
+    product=data;
+    images=(Array.isArray(data.images)?data.images:[])
+      .map(safeUrl).filter(Boolean);
+
+    renderProduct();
+  }catch(error){
+    console.error(error);
+    showError("PRODUCT UNAVAILABLE",error.message);
+  }
+}
+
+function showError(title,message){
+  content.className="status";
+  content.innerHTML=`
+    <h2>${esc(title)}</h2>
+    <p>${esc(message)}</p>
+    <a class="back" href="shop.html">BACK TO COLLECTION</a>
+  `;
+}
+
+function renderProduct(){
+  const sizes=Array.isArray(product.sizes)?product.sizes:[];
+  const stock=Number(product.stock||0);
+  const video=safeUrl(product.video_url||"");
+
+  content.className="";
+  content.innerHTML=`
+    <div class="product-layout">
+      <section class="gallery">
+        <div class="main-photo" id="mainPhoto">
+          ${images.length
+            ?`<img src="${esc(images[0])}" alt="${esc(product.product_name)}" id="heroImage">`
+            :`<div class="placeholder">MAX.</div>`}
+        </div>
+        <div class="thumbnails" id="thumbnails"></div>
+        ${video?`
+          <div class="video-wrap">
+            <p class="label">PRODUCT VIDEO</p>
+            <video controls playsinline preload="metadata" src="${esc(video)}"></video>
+          </div>`:""}
+      </section>
+
+      <section class="details">
+        <div class="kicker">MAX / MEN'S FOOTWEAR</div>
+        <h1 id="productName"></h1>
+        <p class="description" id="productDescription"></p>
+        <div class="price-row">
+          <span class="price" id="productPrice"></span>
+          <del class="original" id="originalPrice"></del>
+        </div>
+        <p class="stock" id="stockLabel"></p>
+        <hr class="divider">
+
+        <p class="label">SELECT YOUR UK SIZE</p>
+        <div class="sizes" id="sizes"></div>
+
+        <div class="quantity">
+          <button type="button" id="minus">−</button>
+          <span id="quantity">1</span>
+          <button type="button" id="plus">+</button>
+        </div>
+
+        <button class="add" id="addButton">ADD TO BAG — ${money(product.price)}</button>
+        <p class="buy-note">Secure ordering · Customer support · MAX Men's Collection</p>
+      </section>
+    </div>
+  `;
+
+  document.getElementById("productName").textContent=product.product_name||"MAX Footwear";
+  document.getElementById("productDescription").textContent=product.description||"Modern style. Everyday comfort. Move your way.";
+  document.getElementById("productPrice").textContent=money(product.price);
+
+  if(Number(product.original_price)>Number(product.price)){
+    document.getElementById("originalPrice").textContent=money(product.original_price);
+  }
+
+  document.getElementById("stockLabel").textContent=
+    stock>0?`● IN STOCK — ${stock} AVAILABLE`:"● CURRENTLY OUT OF STOCK";
+
+  const thumbs=document.getElementById("thumbnails");
+
+  images.forEach((src,index)=>{
+    const b=document.createElement("button");
+    b.className="thumb"+(index===0?" active":"");
+    b.type="button";
+    const img=document.createElement("img");
+    img.src=src;
+    img.alt="Product image "+(index+1);
+    b.appendChild(img);
+    b.addEventListener("click",()=>{
+      document.getElementById("heroImage").src=src;
+      thumbs.querySelectorAll(".thumb").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+    });
+    thumbs.appendChild(b);
+  });
+
+  const sizesBox=document.getElementById("sizes");
+
+  sizes.forEach(size=>{
+    const b=document.createElement("button");
+    b.className="size";
+    b.type="button";
+    b.textContent=String(size);
+    b.addEventListener("click",()=>{
+      selectedSize=String(size);
+      sizesBox.querySelectorAll(".size").forEach(x=>x.classList.remove("selected"));
+      b.classList.add("selected");
+    });
+    sizesBox.appendChild(b);
+  });
+
+  const add=document.getElementById("addButton");
+  if(stock<=0||!sizes.length){
+    add.disabled=true;
+    add.textContent=stock<=0?"OUT OF STOCK":"SIZES UNAVAILABLE";
+  }
+
+  document.getElementById("minus").addEventListener("click",()=>{
+    quantity=Math.max(1,quantity-1);
+    document.getElementById("quantity").textContent=quantity;
+  });
+
+  document.getElementById("plus").addEventListener("click",()=>{
+    quantity=Math.min(stock,quantity+1);
+    document.getElementById("quantity").textContent=quantity;
+  });
+
+  add.addEventListener("click",addToBag);
 }
 
 function addToBag(){
-if(!selectedSize){
-document.getElementById("sizeError").style.display="block";
-return;
+  if(!selectedSize){
+    alert("Please select your UK shoe size.");
+    return;
+  }
+
+  if(!product||quantity>Number(product.stock||0)){
+    alert("Requested quantity is not available.");
+    return;
+  }
+
+  let bag=[];
+  try{
+    bag=JSON.parse(localStorage.getItem("maxBag"))||[];
+    if(!Array.isArray(bag))bag=[];
+  }catch(e){bag=[];}
+
+  const existing=bag.find(x=>
+    String(x.id)===String(product.id)&&String(x.size)===selectedSize
+  );
+
+  if(existing){
+    if(Number(existing.quantity)+quantity>Number(product.stock)){
+      alert("Available stock limit reached.");
+      return;
+    }
+    existing.quantity=Number(existing.quantity)+quantity;
+  }else{
+    bag.push({
+      id:product.id,
+      name:product.product_name,
+      price:Number(product.price),
+      size:selectedSize,
+      quantity:quantity
+    });
+  }
+
+  localStorage.setItem("maxBag",JSON.stringify(bag));
+
+  const button=document.getElementById("addButton");
+  button.textContent="ADDED TO BAG ✓";
+  setTimeout(()=>{
+    button.textContent="ADD TO BAG — "+money(product.price);
+  },1500);
 }
 
-let items=[];
-try{
-items=JSON.parse(localStorage.getItem("maxBag"))||[];
-if(!Array.isArray(items))items=[];
-}catch(e){items=[];}
-
-let existing=items.find(x=>x.name===product.name&&String(x.size)===selectedSize);
-
-if(existing){
-existing.quantity++;
-}else{
-items.push({
-name:product.name,
-price:product.price,
-size:selectedSize,
-quantity:1
-});
-}
-
-localStorage.setItem("maxBag",JSON.stringify(items));
-updateCount();
-
-let toast=document.getElementById("toast");
-toast.style.display="block";
-setTimeout(()=>toast.style.display="none",1800);
-}
-
-function updateCount(){
-let items=[];
-try{items=JSON.parse(localStorage.getItem("maxBag"))||[];}catch(e){}
-document.getElementById("bagCount").textContent=
-items.reduce((sum,x)=>sum+(Number(x.quantity)||0),0);
-}
-
-function showBag(){
-window.location.href="shop.html";
-}
-
-function showPlaceholder(){
-document.getElementById("mainPhoto").style.display="none";
-document.getElementById("placeholder").style.display="grid";
-}
-
-function showVideo(){
-alert("Product video will be available when the MAX video is uploaded.");
-}
-
-updateCount();
+loadProduct();
 </script>
-
 </body>
 </html>
