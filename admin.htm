@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAX | Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --red:#a51d2d;
+  --gold:#d6b477;
+  --text:#f7f4ef;
+  --muted:#999;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  padding:20px 5%;border-bottom:1px solid #292929;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--gold)}
+small{color:var(--muted)}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel{
+  background:var(--panel);border:1px solid #292929;
+  border-radius:13px;padding:24px;margin-bottom:22px;
+}
+h1,h2{margin-top:0}
+h2{font-size:19px}
+input,textarea,select{
+  width:100%;padding:13px;margin:7px 0 17px;
+  border-radius:7px;border:1px solid #393939;
+  background:#0c0c0c;color:white;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#d6c9b8}
+button{
+  border:0;border-radius:7px;padding:12px 18px;
+  font-weight:bold;
+}
+.primary{background:var(--red);color:white}
+.secondary{background:#292929;color:white}
+.gold{background:var(--gold);color:#111}
+.danger{background:#7d1825;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.sizes{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 20px}
+.sizes label{display:flex;gap:5px;align-items:center}
+.sizes input{width:auto;margin:0}
+#dashboard,#loginBox{display:none}
+#message{margin:15px 0;color:var(--gold);font-size:14px}
+.preview{display:flex;gap:10px;flex-wrap:wrap}
+.preview img{width:90px;height:90px;object-fit:cover;border-radius:8px}
+.product{
+  border:1px solid #333;padding:15px;border-radius:9px;
+  display:flex;gap:15px;align-items:center;margin:12px 0;
+}
+.product img{width:85px;height:85px;object-fit:cover;border-radius:7px}
+.product-info{flex:1;min-width:0}
+.product-info p{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:9px 12px;font-size:12px}
+#loginBox{max-width:430px;margin:70px auto}
+.hidden{display:none!important}
+@media(max-width:600px){
+ .row{grid-template-columns:1fr}
+ .panel{padding:17px}
+ .product{align-items:flex-start}
+ .product img{width:70px;height:70px}
+ header{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MAX <small>ADMIN</small></div>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <section id="loginBox" class="panel">
+    <h1>Welcome Back</h1>
+    <p><small>MAX Store Administration</small></p>
+
+    <label>Admin Email</label>
+    <input type="email" id="loginEmail" placeholder="Your admin email">
+
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Your password">
+
+    <button class="primary" style="width:100%" onclick="login()">
+      Login to Dashboard
+    </button>
+    <div id="loginMessage"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+
+    <div class="panel">
+      <h1>MAX Dashboard</h1>
+      <p><small>Manage your men's footwear collection.</small></p>
+      <h2 id="productCount">0 Products</h2>
+    </div>
+
+    <div class="panel" id="productForm">
+      <h2 id="formTitle">Add New Product</h2>
+
+      <input type="hidden" id="editId">
+
+      <label>Product Name *</label>
+      <input id="name" placeholder="Example: MAX Urban Runner" required>
+
+      <div class="row">
+        <div>
+          <label>Selling Price (₹) *</label>
+          <input id="price" type="number" min="0" placeholder="1299">
+        </div>
+        <div>
+          <label>Original Price (₹)</label>
+          <input id="originalPrice" type="number" min="0" placeholder="1799">
+        </div>
+      </div>
+
+      <label>Category</label>
+      <select id="category">
+        <option>Men Sneakers</option>
+        <option>Casual Shoes</option>
+        <option>Streetwear Sneakers</option>
+        <option>Sports Shoes</option>
+        <option>Formal Shoes</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="description" placeholder="Describe the shoe material, comfort, design and features..."></textarea>
+
+      <label>Available Shoe Sizes (UK)</label>
+      <div class="sizes">
+        <label><input type="checkbox" name="size" value="6"> 6</label>
+        <label><input type="checkbox" name="size" value="7"> 7</label>
+        <label><input type="checkbox" name="size" value="8"> 8</label>
+        <label><input type="checkbox" name="size" value="9"> 9</label>
+        <label><input type="checkbox" name="size" value="10"> 10</label>
+        <label><input type="checkbox" name="size" value="11"> 11</label>
+      </div>
+
+      <label>Available Quantity</label>
+      <input id="stock" type="number" min="0" value="1">
+
+      <label>Product Photos (Multiple images)</label>
+      <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+      <div class="preview" id="imagePreview"></div>
+
+      <label>Product Video (Optional)</label>
+      <input id="video" type="file" accept="video/mp4,video/webm">
+
+      <div class="row">
+        <div>
+          <label>Product Status</label>
+          <select id="status">
+            <option value="draft">Draft</option>
+            <option value="active">Active / Published</option>
+            <option value="out_of_stock">Out of Stock</option>
+          </select>
+        </div>
+        <div>
+          <label>Featured Product?</label>
+          <select id="featured">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="message"></div>
+
+      <button class="primary" onclick="saveProduct()" id="saveBtn">
+        Publish Product
+      </button>
+      <button class="secondary" onclick="resetForm()">Clear Form</button>
+    </div>
+
+    <div class="panel">
+      <h2>My Products</h2>
+      <div id="productList">Loading products...</div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://uwvbczcrzkslyotpjiyg.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_qjFO9sH7REJAN7Oy5a__Gg_FjYCxtrk";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let existingImages = [];
+let existingVideo = null;
+
+const $ = id => document.getElementById(id);
+
+function message(text, color="#d6b477"){
+  $("message").textContent = text;
+  $("message").style.color = color;
+}
+
+async function login(){
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+
+  $("loginMessage").textContent = "Signing in...";
+
+  const {error} = await client.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    $("loginMessage").textContent = error.message;
+    return;
+  }
+
+  await checkSession();
+}
+
+async function logout(){
+  await client.auth.signOut();
+  $("dashboard").style.display="none";
+  $("logoutBtn").classList.add("hidden");
+  $("loginBox").style.display="block";
+}
+
+async function checkSession(){
+  const {data,error} = await client.auth.getSession();
+
+  if(error || !data.session){
+    $("loginBox").style.display="block";
+    $("dashboard").style.display="none";
+    return;
+  }
+
+  $("loginBox").style.display="none";
+  $("dashboard").style.display="block";
+  $("logoutBtn").classList.remove("hidden");
+
+  await loadProducts();
+}
+
+async function uploadFile(file,folder){
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path = folder + "/" + crypto.randomUUID() + "-" + cleanName;
+
+  const {error} = await client.storage
+    .from("max-products")
+    .upload(path,file,{upsert:false});
+
+  if(error) throw error;
+
+  const {data} = client.storage
+    .from("max-products")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+$("images").addEventListener("change",function(){
+  $("imagePreview").innerHTML="";
+
+  [...this.files].forEach(file=>{
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+    $("imagePreview").appendChild(img);
+  });
+});
+
+async function saveProduct(){
+  try{
+    const name=$("name").value.trim();
+    const price=Number($("price").value);
+
+    if(!name || $("price").value==="" || !Number.isFinite(price) || price<0){
+      message("Please enter a product name and valid price.","#ff7777");
+      return;
+    }
+
+    const btn=$("saveBtn");
+    btn.disabled=true;
+    btn.textContent="Saving...";
+    message("Saving product and uploading files...");
+
+    const id=$("editId").value;
+    let images=[...existingImages];
+
+    const imageFiles=[...$("images").files];
+
+    for(const file of imageFiles){
+      if(file.size>10*1024*1024){
+        throw new Error("Each image must be under 10 MB.");
+      }
+      const url=await uploadFile(file,"images");
+      images.push(url);
+    }
+
+    let videoUrl=existingVideo;
+    const videoFile=$("video").files[0];
+
+    if(videoFile){
+      if(videoFile.size>50*1024*1024){
+        throw new Error("Video must be under 50 MB.");
+      }
+      videoUrl=await uploadFile(videoFile,"videos");
+    }
+
+    const sizes=[...document.querySelectorAll('input[name="size"]:checked')]
+      .map(el=>el.value);
+
+    const product={
+      product_name:name,
+      price,
+      original_price:$("originalPrice").value
+        ? Number($("originalPrice").value) : null,
+      description:$("description").value.trim(),
+      category:$("category").value,
+      sizes,
+      stock:Number($("stock").value || 0),
+      images,
+      video_url:videoUrl,
+      status:$("status").value,
+      featured:$("featured").value==="true"
+    };
+
+    let result;
+
+    if(id){
+      result=await client.from("products")
+        .update(product).eq("id",id);
+    }else{
+      result=await client.from("products").insert(product);
+    }
+
+    if(result.error) throw result.error;
+
+    message(id ? "Product updated successfully!" : "Product saved successfully!","#62d99a");
+    resetForm();
+    await loadProducts();
+
+  }catch(error){
+    message(error.message,"#ff7777");
+  }finally{
+    $("saveBtn").disabled=false;
+    $("saveBtn").textContent="Publish Product";
+  }
+}
+
+async function loadProducts(){
+  const {data,error}=await client.from("products")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    $("productList").textContent=error.message;
+    return;
+  }
+
+  $("productCount").textContent=data.length+" Products";
+
+  if(!data.length){
+    $("productList").innerHTML="<p><small>No products yet. Add your first shoe above.</small></p>";
+    return;
+  }
+
+  $("productList").innerHTML="";
+
+  data.forEach(product=>{
+    const item=document.createElement("div");
+    item.className="product";
+
+    const img=document.createElement("img");
+    img.src=product.images?.[0] || "";
+    img.alt=product.product_name;
+    item.appendChild(img);
+
+    const info=document.createElement("div");
+    info.className="product-info";
+
+    const title=document.createElement("strong");
+    title.textContent=product.product_name;
+
+    const price=document.createElement("p");
+    price.textContent="₹"+Number(product.price).toLocaleString("en-IN")+" | "+product.status;
+
+    const stock=document.createElement("p");
+    stock.textContent="Stock: "+product.stock+" | Sizes: "+(product.sizes||[]).join(", ");
+
+    info.append(title,price,stock);
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const edit=document.createElement("button");
+    edit.className="gold";
+    edit.textContent="Edit";
+    edit.onclick=()=>editProduct(product);
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Delete";
+    remove.onclick=()=>deleteProduct(product.id);
+
+    actions.append(edit,remove);
+    info.appendChild(actions);
+    item.appendChild(info);
+    $("productList").appendChild(item);
+  });
+}
+
+function editProduct(p){
+  $("editId").value=p.id;
+  $("name").value=p.product_name;
+  $("price").value=p.price;
+  $("originalPrice").value=p.original_price ?? "";
+  $("category").value=p.category || "Men Sneakers";
+  $("description").value=p.description || "";
+  $("stock").value=p.stock ?? 0;
+  $("status").value=p.status;
+  $("featured").value=String(!!p.featured);
+
+  existingImages=p.images || [];
+  existingVideo=p.video_url || null;
+
+  document.querySelectorAll('input[name="size"]').forEach(el=>{
+    el.checked=(p.sizes||[]).includes(el.value);
+  });
+
+  $("imagePreview").innerHTML="";
+  existingImages.forEach(url=>{
+    const img=document.createElement("img");
+    img.src=url;
+    $("imagePreview").appendChild(img);
+  });
+
+  $("formTitle").textContent="Edit Product";
+  $("saveBtn").textContent="Update Product";
+  $("productForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteProduct(id){
+  if(!confirm("Are you sure you want to delete this product?"))return;
+
+  const {error}=await client.from("products").delete().eq("id",id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await loadProducts();
+}
+
+function resetForm(){
+  $("editId").value="";
+  $("name").value="";
+  $("price").value="";
+  $("originalPrice").value="";
+  $("description").value="";
+  $("stock").value=1;
+  $("images").value="";
+  $("video").value="";
+  $("status").value="draft";
+  $("featured").value="false";
+  $("category").value="Men Sneakers";
+
+  document.querySelectorAll('input[name="size"]').forEach(el=>el.checked=false);
+
+  existingImages=[];
+  existingVideo=null;
+  $("imagePreview").innerHTML="";
+  $("formTitle").textContent="Add New Product";
+  $("saveBtn").textContent="Publish Product";
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    $("dashboard").style.display="none";
+    $("logoutBtn").classList.add("hidden");
+    $("loginBox").style.display="block";
+  }
+});
+
+checkSession();
+</script>
+
+</body>
+</html>
