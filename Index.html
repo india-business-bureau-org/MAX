@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>MAX — Move Your Way</title>
+<meta name="description" content="MAX Footwear. Street culture. Everyday movement. Discover your next statement sneaker.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#090909;
+  --dark:#111111;
+  --red:#f21d2f;
+  --white:#f7f5f2;
+  --grey:#999999;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+}
+
+a {text-decoration:none;color:inherit}
+
+button {font-family:inherit;cursor:pointer}
+
+.topbar {
+  background:var(--red);
+  color:white;
+  text-align:center;
+  padding:10px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+header {
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid #242424;
+  position:sticky;
+  top:0;
+  background:rgba(9,9,9,.96);
+  z-index:100;
+}
+
+.logo {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+
+.logo span {color:var(--red)}
+
+nav {display:flex;gap:35px}
+
+nav a {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  transition:.2s;
+}
+
+nav a:hover {color:var(--red)}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.bag {
+  background:none;
+  border:1px solid #444;
+  color:white;
+  padding:11px 17px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.bag span {color:var(--red)}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
+
+.hero {
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:65px 7%;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 75% 50%,#451015 0%,#18090b 28%,transparent 60%),
+    #090909;
+}
+
+.eyebrow {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:var(--red);
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(75px,10vw,145px);
+  line-height:.82;
+  font-weight:900;
+  letter-spacing:-3px;
+}
+
+.hero h1 span {
+  color:var(--red);
+  display:block;
+}
+
+.hero-copy {
+  margin-top:30px;
+  color:#aaa;
+  font-size:14px;
+  line-height:1.9;
+  max-width:390px;
+}
+
+.primary-btn {
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:17px 30px;
+  margin-top:35px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  transition:.25s;
+}
+
+.primary-btn:hover {
+  background:white;
+  color:black;
+  transform:translateY(-3px);
+}
+
+.hero-art {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+.phoenix {
+  width:min(100%,470px);
+  filter:drop-shadow(0 0 35px rgba(242,29,47,.45));
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-13px)}
+}
+
+.hero-stamp {
+  position:absolute;
+  bottom:10px;
+  right:5%;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:#aaa;
+}
+
+.section {
+  padding:95px 7%;
+}
+
+.section-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:40px;
+}
+
+.section-heading h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:55px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.section-heading p {
+  color:var(--grey);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.category {
+  min-height:300px;
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  background:
+    radial-gradient(circle at 75% 35%,#632027,transparent 50%),
+    #171313;
+  position:relative;
+  overflow:hidden;
+}
+
+.category:nth-child(2) {
+  background:
+    radial-gradient(circle at 75% 35%,#333333,transparent 50%),
+    #151515;
+}
+
+.category h3 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:48px;
+  font-weight:900;
+}
+
+.category p {
+  color:#aaa;
+  font-size:12px;
+  margin:8px 0 20px;
+}
+
+.category a {
+  color:var(--red);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.category-symbol {
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:115px;
+  font-weight:900;
+  color:rgba(255,255,255,.07);
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.product-image {
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#242020,#101010);
+  position:relative;
+  overflow:hidden;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.product:hover .product-image img {
+  transform:scale(1.06);
+}
+
+.product-tag {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:var(--red);
+  padding:7px 11px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.product-info {padding:17px 0}
+
+.product-info h3 {
+  font-size:15px;
+  font-weight:800;
+}
+
+.product-info p {
+  color:#888;
+  font-size:11px;
+  margin:8px 0;
+}
+
+.price {
+  font-size:15px;
+  font-weight:800;
+}
+
+.add-btn {
+  display:block;
+  width:100%;
+  margin-top:15px;
+  padding:13px;
+  background:transparent;
+  color:white;
+  border:1px solid #444;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.add-btn:hover {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.identity {
+  padding:100px 7%;
+  text-align:center;
+  background:linear-gradient(120deg,#21080c,#090909 65%);
+}
+
+.identity h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(55px,8vw,100px);
+  font-weight:900;
+  line-height:1;
+}
+
+.identity h2 span {color:var(--red)}
+
+.identity p {
+  color:#aaa;
+  font-size:13px;
+  margin-top:22px;
+  letter-spacing:2px;
+}
+
+footer {
+  padding:60px 7% 25px;
+  border-top:1px solid #292929;
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:30px;
+  margin-bottom:55px;
+}
+
+.footer-top p {
+  color:#888;
+  font-size:12px;
+  line-height:2;
+  margin-top:12px;
+}
+
+.footer-links {
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.footer-links a {
+  font-size:11px;
+  color:#aaa;
+}
+
+.copyright {
+  border-top:1px solid #292929;
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  color:#777;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+@media(max-width:760px) {
+  header {padding:0 5%;height:68px}
+  .logo {font-size:36px}
+  nav {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    background:#111;
+    padding:25px;
+    flex-direction:column;
+    gap:25px;
+    border-bottom:1px solid #333;
+  }
+  nav.open {display:flex}
+  .menu-btn {display:block}
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:65px 6% 40px;
+  }
+  .hero h1 {font-size:100px}
+  .hero-copy {margin:25px auto 0}
+  .hero-art {margin-top:35px}
+  .phoenix {max-width:330px}
+  .hero-stamp {right:0;bottom:0}
+  .section {padding:65px 6%}
+  .section-heading h2 {font-size:42px}
+  .section-heading p {display:none}
+  .categories {grid-template-columns:1fr}
+  .category {min-height:250px}
+  .products {grid-template-columns:1fr 1fr;gap:12px}
+  .product-image {height:180px}
+  .product-info h3 {font-size:12px}
+  .identity {padding:75px 5%}
+  .footer-top {flex-direction:column}
+  .copyright {gap:15px;flex-direction:column}
+}
+
+@media(max-width:380px) {
+  .products {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  MAX FOOTWEAR — A NEW STREET MOVEMENT
+</div>
+
+<header>
+  <a href="#" class="logo">MAX<span>.</span></a>
+
+  <nav id="navigation">
+    <a href="#">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#collections">COLLECTIONS</a>
+    <a href="#about">ABOUT MAX</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="bag" onclick="showBag()">
+      BAG <span id="bagCount">0</span>
+    </button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">INTRODUCING MAX FOOTWEAR</div>
+
+    <h1>
+      BORN TO<br>
+      <span>STAND OUT.</span>
+    </h1>
+
+    <p class="hero-copy">
+      Not just footwear. A statement on every street.
+      Discover a new attitude in everyday movement.
+    </p>
+
+    <a href="#shop" class="primary-btn">
+      EXPLORE COLLECTION →
+    </a>
+  </div>
+
+  <div class="hero-art">
+
+    <!-- Original simplified phoenix emblem -->
+    <svg class="phoenix" viewBox="0 0 500 440"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff7a35"/>
+          <stop offset=".45" stop-color="#ff1c32"/>
+          <stop offset="1" stop-color="#78000b"/>
+        </linearGradient>
+      </defs>
+
+      <g fill="url(#fire)">
+        <path d="M250 190 C175 90 65 45 5 25
+        C75 105 80 160 25 220
+        C115 195 170 240 220 270
+        C175 200 115 170 80 105
+        C155 150 195 185 250 230Z"/>
+
+        <path d="M250 190 C325 90 435 45 495 25
+        C425 105 420 160 475 220
+        C385 195 330 240 280 270
+        C325 200 385 170 420 105
+        C345 150 305 185 250 230Z"/>
+
+        <path d="M250 50
+        C220 90 190 115 210 170
+        C222 195 240 220 250 250
+        C260 220 278 195 290 170
+        C310 115 280 90 250 50Z"/>
+
+        <path d="M218 210 C195 280 160 325 105 370
+        C190 355 225 315 250 270Z"/>
+
+        <path d="M282 210 C305 280 340 325 395 370
+        C310 355 275 315 250 270Z"/>
+
+        <path d="M250 245 C210 310 205 350 250 420
+        C295 350 290 310 250 245Z"/>
+      </g>
+
+      <path d="M250 60 C275 30 305 25 325 45
+      C305 45 295 60 290 80
+      L320 75 L285 105
+      C275 140 260 160 250 175
+      C240 160 225 140 215 105
+      L180 75 L210 80
+      C205 60 195 45 175 45
+      C195 25 225 30 250 60Z"
+      fill="#ff303b"/>
+
+      <path d="M285 105 L315 92 L295 120Z" fill="#ffffff"/>
+      <circle cx="277" cy="90" r="4" fill="#fff"/>
+
+      <path d="M250 185 L250 340" stroke="#ff9a55"
+      stroke-width="3" opacity=".7"/>
+
+    </svg>
+
+    <div class="hero-stamp">MOVE YOUR WAY.</div>
+  </div>
+
+</section>
+
+<section class="section" id="collections">
+
+  <div class="section-heading">
+    <h2>FIND YOUR STYLE.</h2>
+    <p>YOUR STREET. YOUR RULES.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category">
+      <div class="category-symbol">M</div>
+      <h3>MEN'S COLLECTION</h3>
+      <p>Everyday essentials. Street attitude.</p>
+      <a href="#shop">EXPLORE MEN →</a>
+    </div>
+
+    <div class="category">
+      <div class="category-symbol">W</div>
+      <h3>WOMEN'S COLLECTION</h3>
+      <p>Make every step count.</p>
+      <a href="#shop">EXPLORE WOMEN →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="shop">
+
+  <div class="section-heading">
+    <h2>THE FIRST DROP.</h2>
+    <p>FRESH LOOKS. NEW ENERGY.</p>
+  </div>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="product-image">
+        <span class="product-tag">COMING SOON</span>
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+             alt="Red athletic sneaker">
+      </div>
+      <div class="product-info">
+        <h3>MAX REDLINE</h3>
+        <p>Street Collection</p>
+        <div class="price">₹ — COMING SOON</div>
+        <button class="add-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">
+        <span class="product-tag">COMING SOON</span>
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700"
+             alt="Premium streetwear sneaker">
+      </div>
+      <div class="product-info">
+        <h3>MAX SHADOW</h3>
+        <p>Urban Collection</p>
+        <div class="price">₹ — COMING SOON</div>
+        <button class="add-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">
+        <span class="product-tag">COMING SOON</span>
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700"
+             alt="Modern sneaker">
+      </div>
+      <div class="product-info">
+        <h3>MAX PHOENIX</h3>
+        <p>Signature Collection</p>
+        <div class="price">₹ — COMING SOON</div>
+        <button class="add-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="identity" id="about">
+  <div class="eyebrow">MORE THAN FOOTWEAR</div>
+  <h2>MOVE YOUR<br><span>OWN WAY.</span></h2>
+  <p>BUILT FOR THE STREETS. MADE TO STAND OUT.</p>
+  <a href="#shop" class="primary-btn">DISCOVER MAX →</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="logo">MAX<span>.</span></a>
+      <p>Street culture. Everyday movement.<br>
+      A new identity in footwear.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#shop">SHOP</a>
+      <a href="#collections">COLLECTIONS</a>
+      <a href="#about">ABOUT</a>
+      <a href="mailto:hello@maxfootwear.in">CONTACT</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <span>© 2026 MAX FOOTWEAR. ALL RIGHTS RESERVED.</span>
+    <span>MOVE YOUR WAY.</span>
+  </div>
+</footer>
+
+<script>
+let bagCount = 0;
+
+function toggleMenu() {
+  document.getElementById('navigation').classList.toggle('open');
+}
+
+function comingSoon() {
+  alert('The MAX collection is coming soon. Stay tuned!');
+}
+
+function showBag() {
+  alert('Your shopping bag will be available when our store launches.');
+}
+</script>
+
+</body>
+</html>
