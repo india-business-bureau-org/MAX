@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
 --black:#101010;
@@ -140,10 +142,10 @@ font-size:9px;font-weight:700
 .category{font-size:9px;color:#888;letter-spacing:1.5px;font-weight:700}
 .info h3{font-size:16px;font-weight:800;margin-top:8px}
 .description{font-size:11px;color:#888;margin-top:7px;line-height:1.6}
-.price-row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.price-row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .price{font-size:15px;font-weight:800}
 .sizes-label{font-size:9px;font-weight:700;margin:17px 0 9px}
-.sizes{display:flex;gap:7px}
+.sizes{display:flex;gap:7px;flex-wrap:wrap}
 .size{
 width:34px;height:32px;background:white;border:1px solid #ddd;
 font-size:10px
@@ -161,6 +163,7 @@ color:white;border:1px solid #111;font-size:10px;
 font-weight:800;letter-spacing:1.5px
 }
 .add:hover{background:white;color:#111}
+.add:disabled{opacity:.4;cursor:not-allowed}
 .empty{
 display:none;grid-column:1/-1;text-align:center;padding:60px 10px
 }
@@ -199,6 +202,7 @@ transition:.3s;display:flex;flex-direction:column
 .total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:17px;font-size:13px}
 .checkout{width:100%;background:#111;color:white;border:0;padding:16px;font-size:10px;font-weight:800;letter-spacing:1px}
 .checkout:disabled{opacity:.4}
+
 .video-modal{
 display:none;position:fixed;inset:0;background:#000e;z-index:300;
 align-items:center;justify-content:center;padding:20px
@@ -274,7 +278,7 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 <span class="bag-text">BAG</span>
 <span class="count" id="bagCount">0</span>
 </button>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+<button class="menu" onclick="$('nav').classList.toggle('open')">☰</button>
 </div>
 </header>
 
@@ -294,6 +298,7 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 </section>
 
 <main class="catalogue" id="catalogue">
+
 <div class="heading">
 <div>
 <div class="kicker">THE COLLECTION</div>
@@ -304,15 +309,16 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 
 <div class="toolbar">
 <div class="filters">
-<button class="filter active" onclick="filterProducts('all',this)">ALL</button>
-<button class="filter" onclick="filterProducts('sneakers',this)">SNEAKERS</button>
-<button class="filter" onclick="filterProducts('casual',this)">CASUAL</button>
-<button class="filter" onclick="filterProducts('sports',this)">SPORTS</button>
-<button class="filter" onclick="filterProducts('formal',this)">FORMAL</button>
+<button class="filter active" data-filter="all">ALL</button>
+<button class="filter" data-filter="sneakers">SNEAKERS</button>
+<button class="filter" data-filter="casual">CASUAL</button>
+<button class="filter" data-filter="sports">SPORTS</button>
+<button class="filter" data-filter="formal">FORMAL</button>
 </div>
+
 <div class="controls">
-<input id="search" class="search" placeholder="Search shoes..." oninput="applyFilters()">
-<select class="sort" id="sort" onchange="sortProducts()">
+<input id="search" class="search" placeholder="Search shoes...">
+<select class="sort" id="sort">
 <option value="default">Featured</option>
 <option value="low">Price: Low to High</option>
 <option value="high">Price: High to Low</option>
@@ -321,78 +327,15 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 </div>
 </div>
 
-<div class="count-label" id="resultCount">Showing 3 products</div>
+<div class="count-label" id="resultCount">Loading collection...</div>
 
 <div class="grid" id="grid">
-
-<article class="product" data-category="sneakers" data-name="MAX REDLINE" data-price="1499">
-<div class="photo">
-<div class="placeholder">MAX.</div>
-<span class="tag">FEATURED</span>
-<button class="video-btn" onclick="openVideo('videos/redline.mp4')">▶ VIDEO</button>
-</div>
-<div class="info">
-<div class="category">MEN'S SNEAKERS</div>
-<h3>MAX REDLINE</h3>
-<p class="description">Modern street-inspired everyday sneakers.</p>
-<div class="price-row"><span class="price">₹1,499</span></div>
-<div class="sizes-label">SELECT UK SIZE</div>
-<div class="sizes">
-<button class="size">7</button><button class="size">8</button>
-<button class="size">9</button><button class="size">10</button><button class="size">11</button>
-</div>
-<a class="view-product" href="product.html?id=redline">VIEW PRODUCT →</a>
-<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-</div>
-</article>
-
-<article class="product" data-category="casual" data-name="MAX SHADOW" data-price="1299">
-<div class="photo">
-<div class="placeholder">MAX.</div>
-<span class="tag">NEW STYLE</span>
-<button class="video-btn" onclick="openVideo('videos/shadow.mp4')">▶ VIDEO</button>
-</div>
-<div class="info">
-<div class="category">MEN'S CASUAL</div>
-<h3>MAX SHADOW</h3>
-<p class="description">Clean everyday style with modern comfort.</p>
-<div class="price-row"><span class="price">₹1,299</span></div>
-<div class="sizes-label">SELECT UK SIZE</div>
-<div class="sizes">
-<button class="size">7</button><button class="size">8</button>
-<button class="size">9</button><button class="size">10</button><button class="size">11</button>
-</div>
-<a class="view-product" href="product.html?id=shadow">VIEW PRODUCT →</a>
-<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-</div>
-</article>
-
-<article class="product" data-category="sports" data-name="MAX PHOENIX" data-price="1799">
-<div class="photo">
-<div class="placeholder">MAX.</div>
-<span class="tag">SIGNATURE</span>
-<button class="video-btn" onclick="openVideo('videos/phoenix.mp4')">▶ VIDEO</button>
-</div>
-<div class="info">
-<div class="category">MEN'S SPORTS</div>
-<h3>MAX PHOENIX</h3>
-<p class="description">Sport-inspired footwear for everyday movement.</p>
-<div class="price-row"><span class="price">₹1,799</span></div>
-<div class="sizes-label">SELECT UK SIZE</div>
-<div class="sizes">
-<button class="size">7</button><button class="size">8</button>
-<button class="size">9</button><button class="size">10</button><button class="size">11</button>
-</div>
-<a class="view-product" href="product.html?id=phoenix">VIEW PRODUCT →</a>
-<button class="add" onclick="addToBag(this)">ADD TO BAG +</button>
-</div>
-</article>
-
 <div class="empty" id="empty">
 <h3>NO PRODUCTS FOUND</h3>
 <p>Try another search or category.</p>
 </div>
 </div>
+
 </main>
 
 <footer>
@@ -415,6 +358,7 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 </footer>
 
 <div class="overlay" id="overlay" onclick="closeBag()"></div>
+
 <aside class="drawer" id="drawer">
 <div class="drawer-head">
 <h2>YOUR BAG</h2>
@@ -436,143 +380,599 @@ FREE SHIPPING ON SELECT ORDERS · MAX MEN'S COLLECTION
 </div>
 
 <script>
-let items=[];
-try{
-items=JSON.parse(localStorage.getItem('maxBag'))||[];
-if(!Array.isArray(items))items=[];
-}catch(e){items=[];}
+// =======================================
+// MAX SUPABASE CONFIGURATION
+// =======================================
 
-let active='all';
+const SUPABASE_URL = "https://uwvbczcrzkslyotpjiyg.supabase.co";
 
-function format(n){
-return '₹'+Number(n).toLocaleString('en-IN');
+const SUPABASE_KEY = "sb_publishable_qjFO9sH7REJAN7Oy5a__Gg_FjYCxtrk";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// =======================================
+// GLOBAL VARIABLES
+// =======================================
+
+let products = [];
+let active = "all";
+let items = [];
+
+try {
+  items = JSON.parse(localStorage.getItem("maxBag")) || [];
+  if (!Array.isArray(items)) items = [];
+} catch(e) {
+  items = [];
 }
 
-function save(){
-localStorage.setItem('maxBag',JSON.stringify(items));
+// =======================================
+// HELPERS
+// =======================================
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function format(n) {
+  return "₹" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function safe(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function categoryType(category) {
+  const c = String(category || "").toLowerCase();
+
+  if (c.includes("sneaker") || c.includes("streetwear")) return "sneakers";
+  if (c.includes("casual")) return "casual";
+  if (c.includes("sports")) return "sports";
+  if (c.includes("formal")) return "formal";
+
+  return "all";
+}
+
+function categoryLabel(category) {
+  return String(category || "Men's Footwear").toUpperCase();
+}
+
+function validMediaUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch(e) {
+    return "";
+  }
+}
+
+// =======================================
+// FETCH LIVE PRODUCTS
+// =======================================
+
+async function loadProducts() {
+  const grid = $("grid");
+
+  grid.innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:60px 10px">
+      <p style="color:#777;font-size:12px;letter-spacing:2px">
+        LOADING MAX COLLECTION...
+      </p>
+    </div>
+  `;
+
+  try {
+    const {data,error} = await db
+      .from("products")
+      .select("*")
+      .eq("status","active")
+      .order("featured",{ascending:false})
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    products = data || [];
+
+    renderProducts();
+
+  } catch(error) {
+    console.error("MAX product loading error:",error);
+
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 10px">
+        <h3>COLLECTION UNAVAILABLE</h3>
+        <p style="font-size:12px;color:#777;margin-top:10px">
+          ${safe(error.message)}
+        </p>
+        <button class="add" style="max-width:180px" onclick="loadProducts()">
+          TRY AGAIN
+        </button>
+      </div>
+    `;
+
+    $("resultCount").textContent = "Products could not be loaded";
+  }
+}
+
+// =======================================
+// CREATE PRODUCT CARD
+// =======================================
+
+function createProductCard(p) {
+
+  const card = document.createElement("article");
+
+  const images = Array.isArray(p.images) ? p.images : [];
+  const image = validMediaUrl(images[0] || "");
+  const video = validMediaUrl(p.video_url || "");
+  const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+
+  const stock = Number(p.stock || 0);
+  const category = categoryType(p.category);
+
+  card.className = "product";
+
+  card.dataset.id = String(p.id);
+  card.dataset.name = p.product_name || "";
+  card.dataset.price = Number(p.price) || 0;
+  card.dataset.category = category;
+
+  // Photo area
+
+  const photo = document.createElement("div");
+  photo.className = "photo";
+
+  if(image) {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = p.product_name || "MAX footwear";
+    img.loading = "lazy";
+    photo.appendChild(img);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "placeholder";
+    placeholder.textContent = "MAX.";
+    photo.appendChild(placeholder);
+  }
+
+  if(p.featured) {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "FEATURED";
+    photo.appendChild(tag);
+  }
+
+  if(video) {
+    const videoButton = document.createElement("button");
+    videoButton.className = "video-btn";
+    videoButton.type = "button";
+    videoButton.textContent = "▶ VIDEO";
+    videoButton.addEventListener("click",() => openVideo(video));
+    photo.appendChild(videoButton);
+  }
+
+  // Information area
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  const categoryText = document.createElement("div");
+  categoryText.className = "category";
+  categoryText.textContent = categoryLabel(p.category);
+
+  const title = document.createElement("h3");
+  title.textContent = p.product_name || "MAX Footwear";
+
+  const description = document.createElement("p");
+  description.className = "description";
+  description.textContent = p.description || "Modern style. Everyday comfort.";
+
+  const priceRow = document.createElement("div");
+  priceRow.className = "price-row";
+
+  const price = document.createElement("span");
+  price.className = "price";
+  price.textContent = format(p.price);
+
+  priceRow.appendChild(price);
+
+  if(p.original_price && Number(p.original_price) > Number(p.price)) {
+    const original = document.createElement("del");
+    original.style.cssText = "color:#999;font-size:12px";
+    original.textContent = format(p.original_price);
+    priceRow.appendChild(original);
+  }
+
+  const sizesLabel = document.createElement("div");
+  sizesLabel.className = "sizes-label";
+  sizesLabel.textContent = "SELECT UK SIZE";
+
+  const sizesContainer = document.createElement("div");
+  sizesContainer.className = "sizes";
+
+  if(sizes.length) {
+    sizes.forEach(size => {
+      const button = document.createElement("button");
+      button.className = "size";
+      button.type = "button";
+      button.textContent = String(size);
+
+      button.addEventListener("click",() => {
+        sizesContainer.querySelectorAll(".size")
+          .forEach(x => x.classList.remove("selected"));
+
+        button.classList.add("selected");
+      });
+
+      sizesContainer.appendChild(button);
+    });
+  } else {
+    sizesContainer.textContent = "Sizes currently unavailable";
+  }
+
+  const view = document.createElement("a");
+  view.className = "view-product";
+  view.href = "product.html?id=" + encodeURIComponent(p.id);
+  view.textContent = "VIEW PRODUCT →";
+
+  const add = document.createElement("button");
+  add.className = "add";
+  add.type = "button";
+
+  if(stock <= 0) {
+    add.textContent = "OUT OF STOCK";
+    add.disabled = true;
+  } else if(!sizes.length) {
+    add.textContent = "SIZES UNAVAILABLE";
+    add.disabled = true;
+  } else {
+    add.textContent = "ADD TO BAG +";
+    add.addEventListener("click",() => addToBag(add));
+  }
+
+  const stockLabel = document.createElement("p");
+  stockLabel.style.cssText = "font-size:10px;color:#888;margin-top:10px";
+  stockLabel.textContent = stock > 0 ? stock + " available" : "Currently unavailable";
+
+  info.append(
+    categoryText,
+    title,
+    description,
+    priceRow,
+    sizesLabel,
+    sizesContainer,
+    view,
+    add,
+    stockLabel
+  );
+
+  card.append(photo,info);
+
+  return card;
+}
+
+// =======================================
+// RENDER PRODUCTS
+// =======================================
+
+function renderProducts() {
+
+  const grid = $("grid");
+  grid.innerHTML = "";
+
+  products.forEach(p => {
+    grid.appendChild(createProductCard(p));
+  });
+
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.id = "empty";
+
+  empty.innerHTML = `
+    <h3>NO PRODUCTS FOUND</h3>
+    <p>Try another search or category.</p>
+  `;
+
+  grid.appendChild(empty);
+
+  applyFilters();
+}
+
+// =======================================
+// SEARCH AND FILTER
+// =======================================
+
+document.querySelectorAll(".filter").forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    active = button.dataset.filter;
+
+    document.querySelectorAll(".filter")
+      .forEach(x => x.classList.remove("active"));
+
+    button.classList.add("active");
+
+    applyFilters();
+  });
+
+});
+
+$("search").addEventListener("input",applyFilters);
+
+function applyFilters() {
+
+  const query = $("search").value.toLowerCase().trim();
+
+  let visible = 0;
+
+  document.querySelectorAll(".product").forEach(card => {
+
+    const category = card.dataset.category;
+    const name = card.dataset.name.toLowerCase();
+
+    const description = card.querySelector(".description")
+      ?.textContent.toLowerCase() || "";
+
+    const categoryMatch =
+      active === "all" || category === active;
+
+    const searchMatch =
+      (name + " " + description).includes(query);
+
+    const show = categoryMatch && searchMatch;
+
+    card.style.display = show ? "" : "none";
+
+    if(show) visible++;
+  });
+
+  $("resultCount").textContent =
+    "Showing " + visible + " products";
+
+  const empty = $("empty");
+
+  if(empty) {
+    empty.style.display = visible ? "none" : "block";
+  }
+}
+
+// =======================================
+// SORT PRODUCTS
+// =======================================
+
+$("sort").addEventListener("change",sortProducts);
+
+function sortProducts() {
+
+  const grid = $("grid");
+  const mode = $("sort").value;
+
+  const cards = [...grid.querySelectorAll(".product")];
+
+  cards.sort((a,b) => {
+
+    if(mode === "low") {
+      return Number(a.dataset.price) - Number(b.dataset.price);
+    }
+
+    if(mode === "high") {
+      return Number(b.dataset.price) - Number(a.dataset.price);
+    }
+
+    if(mode === "name") {
+      return a.dataset.name.localeCompare(b.dataset.name);
+    }
+
+    const productA = products.find(p => String(p.id) === a.dataset.id);
+    const productB = products.find(p => String(p.id) === b.dataset.id);
+
+    return Number(!!productB?.featured) - Number(!!productA?.featured);
+  });
+
+  const empty = $("empty");
+
+  cards.forEach(card => grid.insertBefore(card,empty));
+
+  applyFilters();
+}
+
+// =======================================
+// SHOPPING BAG
+// =======================================
+
+function save() {
+
+  localStorage.setItem("maxBag",JSON.stringify(items));
+
+  updateBag();
+}
+
+function updateBag() {
+
+  $("bagCount").textContent =
+    items.reduce((sum,x) => sum + (Number(x.quantity) || 0),0);
+
+  const total = items.reduce(
+    (sum,x) => sum + (Number(x.price) || 0) * (Number(x.quantity) || 0),
+    0
+  );
+
+  $("total").textContent = format(total);
+
+  $("checkout").disabled = !items.length;
+
+  renderBag();
+}
+
+function renderBag() {
+
+  const el = $("cartItems");
+
+  if(!items.length) {
+    el.innerHTML = `
+      <div style="text-align:center;padding:60px 10px;color:#777;font-size:13px">
+        Your bag is empty.
+      </div>
+    `;
+    return;
+  }
+
+  el.innerHTML = items.map((x,i) => `
+    <div class="cart-item">
+      <div>
+        <h4>${safe(x.name)}</h4>
+        <p>UK Size ${safe(x.size)} · Quantity ${Number(x.quantity) || 1}</p>
+        <p>${format(Number(x.price) * Number(x.quantity))}</p>
+        <button class="remove" onclick="removeItem(${i})">REMOVE</button>
+      </div>
+      <strong>${format(x.price)}</strong>
+    </div>
+  `).join("");
+}
+
+function addToBag(button) {
+
+  const card = button.closest(".product");
+
+  const id = card.dataset.id;
+  const size = card.querySelector(".size.selected");
+
+  if(!size) {
+    alert("Please select a shoe size first.");
+    return;
+  }
+
+  const product = products.find(p => String(p.id) === id);
+
+  if(!product) {
+    alert("Product not found. Please refresh the page.");
+    return;
+  }
+
+  const existing = items.find(x =>
+    String(x.id) === id && String(x.size) === size.textContent
+  );
+
+  const stock = Number(product.stock || 0);
+
+  if(existing && existing.quantity >= stock) {
+    alert("Sorry, available stock limit reached.");
+    return;
+  }
+
+  if(existing) {
+    existing.quantity++;
+  } else {
+    items.push({
+      id: product.id,
+      name: product.product_name,
+      price: Number(product.price),
+      size: size.textContent,
+      quantity: 1
+    });
+  }
+
+  save();
+
+  button.textContent = "ADDED ✓";
+
+  setTimeout(() => {
+    button.textContent = "ADD TO BAG +";
+  },1000);
+}
+
+function removeItem(index) {
+
+  items.splice(index,1);
+
+  save();
+}
+
+function openBag() {
+
+  $("drawer").classList.add("open");
+  $("overlay").classList.add("open");
+}
+
+function closeBag() {
+
+  $("drawer").classList.remove("open");
+  $("overlay").classList.remove("open");
+}
+
+// =======================================
+// CHECKOUT
+// =======================================
+
+function checkout() {
+
+  if(!items.length) return;
+
+  alert(
+    "MAX shopping bag is ready! Online checkout will be connected in the next development step."
+  );
+}
+
+// =======================================
+// VIDEO PLAYER
+// =======================================
+
+function openVideo(path) {
+
+  const video = $("video");
+
+  video.src = path;
+
+  $("videoModal").classList.add("open");
+
+  video.play().catch(() => {});
+}
+
+function closeVideo() {
+
+  const video = $("video");
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  $("videoModal").classList.remove("open");
+}
+
+// =======================================
+// KEYBOARD AND MOBILE
+// =======================================
+
+document.addEventListener("keydown",e => {
+
+  if(e.key === "Escape") {
+    closeBag();
+    closeVideo();
+  }
+
+});
+
+// =======================================
+// INITIALIZE MAX STORE
+// =======================================
+
 updateBag();
-}
+loadProducts();
 
-function updateBag(){
-document.getElementById('bagCount').textContent=
-items.reduce((s,x)=>s+(Number(x.quantity)||0),0);
-let total=items.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.quantity)||0),0);
-document.getElementById('total').textContent=format(total);
-document.getElementById('checkout').disabled=!items.length;
-renderBag();
-}
-
-function renderBag(){
-let el=document.getElementById('cartItems');
-if(!items.length){
-el.innerHTML='<div style="text-align:center;padding:60px 10px;color:#777;font-size:13px">Your bag is empty.</div>';
-return;
-}
-el.innerHTML=items.map((x,i)=>`
-<div class="cart-item">
-<div>
-<h4>${safe(x.name)}</h4>
-<p>UK Size ${safe(x.size)} · Quantity ${Number(x.quantity)||1}</p>
-<p>${format((Number(x.price)||0)*(Number(x.quantity)||1))}</p>
-<button class="remove" onclick="removeItem(${i})">REMOVE</button>
-</div>
-<strong>${format(x.price)}</strong>
-</div>`).join('');
-}
-
-function safe(v){
-return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function addToBag(btn){
-let p=btn.closest('.product');
-let size=p.querySelector('.size.selected');
-if(!size){alert('Please select a shoe size first.');return;}
-let name=p.dataset.name,price=Number(p.dataset.price);
-let existing=items.find(x=>x.name===name&&String(x.size)===size.textContent);
-if(existing)existing.quantity++;
-else items.push({name,price,size:size.textContent,quantity:1});
-save();
-btn.textContent='ADDED ✓';
-setTimeout(()=>btn.textContent='ADD TO BAG +',1000);
-}
-
-function removeItem(i){
-items.splice(i,1);
-save();
-}
-
-function openBag(){
-document.getElementById('drawer').classList.add('open');
-document.getElementById('overlay').classList.add('open');
-}
-function closeBag(){
-document.getElementById('drawer').classList.remove('open');
-document.getElementById('overlay').classList.remove('open');
-}
-
-function checkout(){
-alert('Online checkout is not connected yet. We will connect secure ordering in the next step.');
-}
-
-document.querySelectorAll('.size').forEach(b=>{
-b.addEventListener('click',()=>{
-b.parentElement.querySelectorAll('.size').forEach(x=>x.classList.remove('selected'));
-b.classList.add('selected');
-});
+// Refresh product data when customer returns to tab
+document.addEventListener("visibilitychange",() => {
+  if(!document.hidden) loadProducts();
 });
 
-function filterProducts(cat,btn){
-active=cat;
-document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
-applyFilters();
-}
-
-function applyFilters(){
-let q=document.getElementById('search').value.toLowerCase().trim();
-let visible=0;
-document.querySelectorAll('.product').forEach(p=>{
-let matchCat=active==='all'||p.dataset.category===active;
-let matchText=(p.dataset.name+' '+p.querySelector('.description').textContent).toLowerCase().includes(q);
-p.style.display=matchCat&&matchText?'':'none';
-if(matchCat&&matchText)visible++;
-});
-document.getElementById('resultCount').textContent='Showing '+visible+' products';
-document.getElementById('empty').style.display=visible?'none':'block';
-}
-
-function sortProducts(){
-let grid=document.getElementById('grid');
-let products=[...grid.querySelectorAll('.product')];
-let mode=document.getElementById('sort').value;
-products.sort((a,b)=>{
-if(mode==='low')return +a.dataset.price- +b.dataset.price;
-if(mode==='high')return +b.dataset.price- +a.dataset.price;
-if(mode==='name')return a.dataset.name.localeCompare(b.dataset.name);
-return 0;
-});
-products.forEach(p=>grid.insertBefore(p,document.getElementById('empty')));
-applyFilters();
-}
-
-function openVideo(path){
-let v=document.getElementById('video');
-v.src=path;
-document.getElementById('videoModal').classList.add('open');
-v.play().catch(()=>{});
-}
-function closeVideo(){
-let v=document.getElementById('video');
-v.pause();
-v.removeAttribute('src');
-v.load();
-document.getElementById('videoModal').classList.remove('open');
-}
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){closeBag();closeVideo();}
-});
-updateBag();
 </script>
 
 </body>
