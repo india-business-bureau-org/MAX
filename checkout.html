@@ -721,15 +721,14 @@ try {
 
 const payload = createPayload(c,method);
 
-const {data,error} = await db
+const {error} = await db
 .from("orders")
-.insert(payload)
-.select("order_number")
-.single();
+.insert(payload);
 
 if(error) throw error;
 
 currentOrder = payload.order_number;
+  
 currentCustomer = c;
 
 sessionStorage.setItem("maxPendingOrder",JSON.stringify({
