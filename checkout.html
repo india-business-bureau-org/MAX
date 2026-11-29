@@ -4,296 +4,924 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#090909">
 <title>Checkout | MAX Men's Footwear</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+--bg:#090909;
+--panel:#111;
+--line:#292929;
+--text:#f7f5f1;
+--muted:#999;
+--gold:#c6a36a;
+--red:#bd2632;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Inter,Arial,sans-serif}
-header{padding:22px 7%;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:800;letter-spacing:5px;color:#fff;text-decoration:none}
-header a{color:#ddd;text-decoration:none;font-size:13px}
-main{max-width:1100px;margin:45px auto;padding:0 20px}
-h1{font-size:34px;letter-spacing:-1px;margin-bottom:8px}
-.sub{color:#999;font-size:13px;margin-bottom:35px}
-.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
-.panel{background:#181818;border:1px solid #303030;padding:25px;border-radius:12px;margin-bottom:20px}
-h2{font-size:17px;margin:0 0 22px}
-label{display:block;color:#bbb;font-size:12px;margin:0 0 8px}
-input,textarea,select{width:100%;padding:14px;background:#101010;color:#fff;border:1px solid #383838;border-radius:6px;outline:none;font:14px Inter;margin-bottom:17px}
-input:focus,textarea:focus{border-color:#c52d35}
-textarea{min-height:75px;resize:vertical}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.payment{border:1px solid #383838;padding:16px;border-radius:8px;margin-bottom:12px;cursor:pointer;display:flex;gap:12px;align-items:center}
-.payment input{width:auto;margin:0;accent-color:#c52d35}
-.payment strong{font-size:14px}
-.payment small{display:block;color:#999;margin-top:5px;font-size:11px}
-.payment:has(input:checked){border-color:#c52d35;background:#211719}
-button{width:100%;padding:16px;border:0;border-radius:6px;background:#c52d35;color:#fff;font-weight:700;letter-spacing:1px;cursor:pointer;font-size:13px}
-button:hover{background:#a91f28}
-.secondary{background:#292929;margin-top:10px}
-.secondary:hover{background:#383838}
-.item{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #303030;font-size:13px}
-.item small{display:block;color:#999;margin-top:6px}
-.total{display:flex;justify-content:space-between;margin-top:20px;font-size:18px;font-weight:700}
-.note{font-size:11px;color:#999;line-height:1.7;margin-top:15px}
-.contact{margin-top:25px;text-align:center;color:#aaa;font-size:13px}
-.contact a{color:#fff}
-footer{text-align:center;padding:35px;color:#777;font-size:11px}
-.hidden{display:none}
-@media(max-width:750px){.layout{grid-template-columns:1fr}main{margin:28px auto}h1{font-size:28px}.panel{padding:19px}}
-@media(max-width:420px){.fields{grid-template-columns:1fr}}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:"DM Sans",Arial,sans-serif
+}
+a{color:inherit}
+header{
+height:72px;
+padding:0 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line)
+}
+.logo{
+font:800 27px Manrope,sans-serif;
+letter-spacing:5px;
+text-decoration:none
+}
+header a:last-child{
+font-size:11px;
+text-decoration:none;
+color:#ccc
+}
+main{
+max-width:1150px;
+margin:45px auto;
+padding:0 20px 50px
+}
+.eyebrow{
+color:var(--gold);
+font-size:10px;
+letter-spacing:3px;
+font-weight:700
+}
+h1{
+font:800 clamp(30px,4vw,42px) Manrope,sans-serif;
+margin:12px 0
+}
+.intro{color:var(--muted);font-size:13px;margin-bottom:30px}
+.layout{
+display:grid;
+grid-template-columns:1.3fr .7fr;
+gap:25px;
+align-items:start
+}
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:24px;
+margin-bottom:18px
+}
+h2{
+font:700 15px Manrope,sans-serif;
+margin:0 0 22px
+}
+.step{color:var(--gold);margin-right:10px}
+label{
+display:block;
+font-size:11px;
+color:#bbb;
+margin-bottom:8px
+}
+input,textarea{
+width:100%;
+background:#090909;
+border:1px solid #333;
+border-radius:6px;
+padding:14px;
+color:white;
+font:14px "DM Sans",sans-serif;
+margin-bottom:17px;
+outline:none
+}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:80px;resize:vertical}
+.fields{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0 13px
+}
+.option{
+display:flex;
+align-items:center;
+gap:12px;
+padding:15px;
+border:1px solid #333;
+border-radius:8px;
+margin-bottom:10px;
+cursor:pointer
+}
+.option:has(input:checked){
+border-color:var(--gold);
+background:#1c1913
+}
+.option input{
+width:16px;
+height:16px;
+margin:0;
+accent-color:var(--gold)
+}
+.option strong{font-size:13px}
+.option small{
+display:block;
+font-size:10px;
+color:#999;
+margin-top:5px
+}
+.upi-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:15px
+}
+.upi-btn{
+background:#1b1b1b;
+border:1px solid #383838;
+color:white;
+padding:15px 10px;
+border-radius:8px;
+cursor:pointer;
+text-align:center;
+font:700 12px Manrope,sans-serif
+}
+.upi-btn:hover,.upi-btn.active{
+border-color:var(--gold);
+background:#292317
+}
+.upi-btn span{
+display:block;
+font-size:10px;
+font-weight:400;
+color:#999;
+margin-top:5px
+}
+.primary{
+width:100%;
+padding:16px;
+border:0;
+border-radius:6px;
+background:var(--gold);
+color:#111;
+font:800 11px Manrope,sans-serif;
+letter-spacing:1px;
+cursor:pointer;
+margin-top:12px
+}
+.primary:hover{filter:brightness(1.1)}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.secondary{
+width:100%;
+padding:15px;
+border:1px solid #444;
+border-radius:6px;
+background:#202020;
+color:white;
+font:700 11px Manrope,sans-serif;
+cursor:pointer;
+margin-top:10px
+}
+.order-item{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid var(--line);
+font-size:12px
+}
+.item-meta{
+display:block;
+color:#999;
+font-size:10px;
+margin-top:5px
+}
+.total{
+display:flex;
+justify-content:space-between;
+font:800 18px Manrope,sans-serif;
+margin-top:20px;
+padding-top:18px;
+border-top:1px solid #444
+}
+.note{
+font-size:11px;
+line-height:1.7;
+color:#999;
+margin-top:16px
+}
+.status{
+display:none;
+padding:17px;
+border:1px solid #444;
+border-radius:8px;
+margin-bottom:18px;
+font-size:12px;
+line-height:1.7;
+white-space:pre-line
+}
+.status.show{display:block}
+.status.success{border-color:#417b51}
+.status.error{border-color:#a33}
+.hidden{display:none!important}
+footer{
+border-top:1px solid var(--line);
+padding:25px;
+text-align:center;
+color:#777;
+font-size:10px
+}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+main{margin:30px auto}
+.panel{padding:19px}
+}
+@media(max-width:430px){
+.fields{grid-template-columns:1fr}
+header{padding:0 16px}
+.logo{font-size:23px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <a class="logo" href="index.html">MAX</a>
 <a href="shop.html">← CONTINUE SHOPPING</a>
 </header>
 
 <main>
-<h1>CHECKOUT</h1>
-<p class="sub">Complete your details to place your order.</p>
+
+<div class="eyebrow">MAX / YOUR ORDER</div>
+<h1>SECURE CHECKOUT</h1>
+<p class="intro">Complete your details and choose your payment method.</p>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
 
 <div class="layout">
+
 <section>
-<div class="panel">
-<h2>01 — CONTACT INFORMATION</h2>
 
-<label>Full Name *</label>
-<input id="name" placeholder="Your full name" autocomplete="name">
+<div class="panel">
+
+<h2><span class="step">01</span> CUSTOMER DETAILS</h2>
+
+<label>FULL NAME *</label>
+<input id="name" autocomplete="name" placeholder="Your full name">
 
 <div class="fields">
+
 <div>
-<label>Mobile Number *</label>
-<input id="mobile" type="tel" placeholder="10-digit number" maxlength="10" autocomplete="tel">
+<label>MOBILE NUMBER *</label>
+<input id="mobile" type="tel" maxlength="10"
+inputmode="numeric" placeholder="10-digit mobile">
 </div>
+
 <div>
-<label>Email (Optional)</label>
-<input id="email" type="email" placeholder="Your email" autocomplete="email">
+<label>EMAIL ADDRESS</label>
+<input id="email" type="email" placeholder="Optional">
 </div>
+
 </div>
+
 </div>
 
 <div class="panel">
-<h2>02 — DELIVERY ADDRESS</h2>
-<label>House / Street / Area *</label>
-<textarea id="address" placeholder="Complete delivery address" autocomplete="street-address"></textarea>
+
+<h2><span class="step">02</span> DELIVERY ADDRESS</h2>
+
+<label>HOUSE / STREET / AREA *</label>
+<textarea id="address" placeholder="Complete delivery address"></textarea>
 
 <div class="fields">
+
 <div>
-<label>City *</label>
-<input id="city" placeholder="City" autocomplete="address-level2">
-</div>
-<div>
-<label>State *</label>
-<input id="state" placeholder="State" autocomplete="address-level1">
-</div>
+<label>CITY *</label>
+<input id="city" placeholder="City">
 </div>
 
-<label>PIN Code *</label>
-<input id="pincode" type="text" maxlength="6" placeholder="6-digit PIN code" autocomplete="postal-code">
+<div>
+<label>STATE *</label>
+<input id="state" placeholder="State">
+</div>
+
+</div>
+
+<label>PIN CODE *</label>
+<input id="pincode" maxlength="6"
+inputmode="numeric" placeholder="6-digit PIN code">
+
 </div>
 
 <div class="panel">
-<h2>03 — PAYMENT METHOD</h2>
 
-<label class="payment">
-<input type="radio" name="payment" value="COD" checked>
-<span><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></span>
+<h2><span class="step">03</span> PAYMENT METHOD</h2>
+
+<label class="option">
+<input type="radio" name="method" value="COD" checked>
+<span>
+<strong>Cash on Delivery</strong>
+<small>Pay when your order arrives.</small>
+</span>
 </label>
 
-<label class="payment">
-<input type="radio" name="payment" value="UPI">
-<span><strong>Google Pay / PhonePe / UPI</strong><small>Pay using your preferred UPI app.</small></span>
+<label class="option">
+<input type="radio" name="method" value="UPI">
+<span>
+<strong>UPI PAYMENT</strong>
+<small>Google Pay, PhonePe, Paytm and more.</small>
+</span>
 </label>
 
-<button id="placeOrder" onclick="placeOrder()">PLACE ORDER ON WHATSAPP</button>
-<button class="secondary hidden" id="payButton" onclick="payUPI()">PAY WITH UPI</button>
+<div id="upiOptions" class="hidden">
 
-<p class="note">For UPI orders, complete the payment in your UPI app, then return here and send your order details on WhatsApp. Your order will be confirmed after payment verification.</p>
+<p class="note">SELECT YOUR PREFERRED UPI APP</p>
+
+<div class="upi-grid">
+
+<button type="button" class="upi-btn active" data-app="gpay">
+Google Pay
+<span>Pay with GPay</span>
+</button>
+
+<button type="button" class="upi-btn" data-app="phonepe">
+PhonePe
+<span>Pay with PhonePe</span>
+</button>
+
+<button type="button" class="upi-btn" data-app="paytm">
+Paytm
+<span>Pay with Paytm</span>
+</button>
+
+<button type="button" class="upi-btn" data-app="other">
+Other UPI
+<span>Choose installed app</span>
+</button>
+
 </div>
+
+<p class="note">
+UPI ID: <strong>7528826377@slc</strong><br>
+Your payment will be checked manually before it is marked successful.
+</p>
+
+</div>
+
+<button id="placeOrder" class="primary">
+PLACE COD ORDER
+</button>
+
+</div>
+
 </section>
 
 <aside>
+
 <div class="panel">
+
 <h2>YOUR ORDER</h2>
+
 <div id="items"></div>
+
 <div class="total">
-<span>Total</span>
+<span>TOTAL</span>
 <span id="total">₹0</span>
 </div>
-<p class="note">Delivery charges, if applicable, will be confirmed before dispatch.</p>
+
+<p class="note">
+Delivery charges, if applicable, will be confirmed before dispatch.
+</p>
+
 </div>
 
 <div class="panel">
-<h2>NEED HELP?</h2>
-<p style="font-size:13px;color:#aaa;line-height:1.8">Questions about sizing, delivery or your order? Contact MAX support directly.</p>
-<a href="https://wa.me/917528826377" target="_blank" style="text-decoration:none">
-<button class="secondary">CONTACT US ON WHATSAPP</button>
+
+<h2>MAX CUSTOMER SUPPORT</h2>
+
+<p class="note">
+Need assistance with your order, size or delivery?
+Contact our support team.
+</p>
+
+<a href="https://wa.me/917528826377"
+target="_blank" rel="noopener noreferrer">
+<button type="button" class="secondary">
+CONTACT ON WHATSAPP
+</button>
 </a>
-<p class="note">WhatsApp: +91 75288 26377</p>
+
 </div>
+
 </aside>
+
 </div>
 </main>
 
-<footer>© 2026 MAX — MEN'S FOOTWEAR. ALL RIGHTS RESERVED.</footer>
+<footer>
+© 2026 MAX MEN'S FOOTWEAR · ALL RIGHTS RESERVED
+</footer>
 
 <script>
+
+// ====================================
+// SUPABASE CONFIGURATION
+// ====================================
+
+const SUPABASE_URL =
+"https://uwvbczcrzkslyotpjiyg.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_qjFO9sH7REJAN7Oy5a__Gg_FjYCxtrk";
+
 const UPI_ID = "7528826377@slc";
 const WHATSAPP = "917528826377";
 
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+// ====================================
+// CART
+// ====================================
+
 let bag = [];
+
 try {
-  bag = JSON.parse(localStorage.getItem("maxBag") || "[]");
-  if (!Array.isArray(bag)) bag = [];
+bag = JSON.parse(localStorage.getItem("maxBag") || "[]");
+if (!Array.isArray(bag)) bag = [];
 } catch(e) {
-  bag = [];
+bag = [];
 }
 
-const money = value => "₹" + Number(value || 0).toLocaleString("en-IN");
+const money = n =>
+"₹" + Number(n || 0).toLocaleString("en-IN");
 
-function getTotal() {
-  return bag.reduce((sum, item) =>
-    sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
-}
+const quantity = item =>
+Math.max(1,parseInt(item.quantity,10)||1);
 
-function renderOrder() {
-  const container = document.getElementById("items");
+const price = item =>
+Math.max(0,Number(item.price)||0);
 
-  if (!bag.length) {
-    container.innerHTML = '<p style="color:#aaa">Your bag is empty. <a href="shop.html" style="color:white">Shop now</a></p>';
-    document.getElementById("placeOrder").disabled = true;
-    document.getElementById("placeOrder").style.opacity = ".4";
-    return;
-  }
-
-  container.innerHTML = bag.map(item => `
-    <div class="item">
-      <div>
-        <strong>${escapeHTML(item.name || "MAX Product")}</strong>
-        <small>Size: ${escapeHTML(String(item.size || "Not selected"))} · Qty: ${Number(item.quantity) || 1}</small>
-      </div>
-      <strong>${money((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong>
-    </div>
-  `).join("");
-
-  document.getElementById("total").textContent = money(getTotal());
+function total() {
+return bag.reduce((sum,item)=>
+sum + price(item)*quantity(item),0);
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#039;"
-  })[char]);
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 }
 
-document.querySelectorAll('input[name="payment"]').forEach(input => {
-  input.addEventListener("change", updatePayment);
+// ====================================
+// DISPLAY CART
+// ====================================
+
+function renderBag() {
+
+if(!bag.length) {
+
+$("items").innerHTML =
+'<p class="note">Your bag is empty. <a href="shop.html">Shop now</a></p>';
+
+$("placeOrder").disabled = true;
+
+return;
+
+}
+
+$("items").innerHTML = bag.map(item=>`
+
+<div class="order-item">
+
+<div>
+<strong>${escapeHTML(item.name || item.product_name || "MAX Footwear")}</strong>
+
+<span class="item-meta">
+Size: ${escapeHTML(item.size || "N/A")}
+· Qty: ${quantity(item)}
+</span>
+</div>
+
+<strong>
+${money(price(item)*quantity(item))}
+</strong>
+
+</div>
+
+`).join("");
+
+$("total").textContent = money(total());
+
+}
+
+// ====================================
+// PAYMENT SELECTION
+// ====================================
+
+let selectedApp = "gpay";
+
+document.querySelectorAll('input[name="method"]').forEach(el=>{
+
+el.addEventListener("change",()=>{
+
+const upi = el.value === "UPI" && el.checked;
+
+$("upiOptions").classList.toggle("hidden",!upi);
+
+$("placeOrder").textContent =
+upi ? "CONTINUE TO PAYMENT" : "PLACE COD ORDER";
+
 });
 
-function updatePayment() {
-  const method = document.querySelector('input[name="payment"]:checked').value;
-  document.getElementById("placeOrder").classList.toggle("hidden", method === "UPI");
-  document.getElementById("payButton").classList.toggle("hidden", method !== "UPI");
-}
+});
+
+document.querySelectorAll(".upi-btn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+selectedApp = btn.dataset.app;
+
+document.querySelectorAll(".upi-btn").forEach(b=>
+b.classList.remove("active"));
+
+btn.classList.add("active");
+
+});
+
+});
+
+// ====================================
+// CUSTOMER VALIDATION
+// ====================================
 
 function getCustomer() {
-  const customer = {
-    name: document.getElementById("name").value.trim(),
-    mobile: document.getElementById("mobile").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    address: document.getElementById("address").value.trim(),
-    city: document.getElementById("city").value.trim(),
-    state: document.getElementById("state").value.trim(),
-    pincode: document.getElementById("pincode").value.trim()
-  };
 
-  if (!bag.length) {
-    alert("Your shopping bag is empty.");
-    return null;
-  }
+const c = {
 
-  if (!customer.name || !/^[6-9]\d{9}$/.test(customer.mobile) ||
-      !customer.address || !customer.city || !customer.state ||
-      !/^\d{6}$/.test(customer.pincode)) {
-    alert("Please enter your name, valid 10-digit mobile number and complete delivery address.");
-    return null;
-  }
+name:$("name").value.trim(),
 
-  return customer;
+mobile:$("mobile").value.trim(),
+
+email:$("email").value.trim(),
+
+address:$("address").value.trim(),
+
+city:$("city").value.trim(),
+
+state:$("state").value.trim(),
+
+pincode:$("pincode").value.trim()
+
+};
+
+if(!c.name) {
+showStatus("Please enter your full name.","error");
+$("name").focus();
+return null;
 }
 
-function createMessage(customer, paymentStatus) {
-  const orderLines = bag.map(item =>
-    `${item.name} | Size: ${item.size || "N/A"} | Qty: ${item.quantity || 1} | ${money((Number(item.price)||0)*(Number(item.quantity)||1))}`
-  ).join("\n");
-
-  return `Hello MAX! I want to place an order.
-
-CUSTOMER DETAILS
-Name: ${customer.name}
-Mobile: ${customer.mobile}
-Email: ${customer.email || "Not provided"}
-
-DELIVERY ADDRESS
-${customer.address}
-${customer.city}, ${customer.state} - ${customer.pincode}
-
-ORDER DETAILS
-${orderLines}
-
-TOTAL: ${money(getTotal())}
-
-PAYMENT METHOD: ${paymentStatus}
-
-Please confirm my order.`;
+if(!/^[6-9]\d{9}$/.test(c.mobile)) {
+showStatus("Enter a valid 10-digit Indian mobile number.","error");
+$("mobile").focus();
+return null;
 }
 
-function sendWhatsApp(message) {
-  window.open(
-    "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+if(c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) {
+showStatus("Please enter a valid email address.","error");
+return null;
 }
 
-function placeOrder() {
-  const customer = getCustomer();
-  if (!customer) return;
-
-  const message = createMessage(customer, "Cash on Delivery — requested");
-  sendWhatsApp(message);
+if(!c.address || !c.city || !c.state || !/^\d{6}$/.test(c.pincode)) {
+showStatus("Please complete your delivery address and valid PIN code.","error");
+return null;
 }
 
-function payUPI() {
-  const customer = getCustomer();
-  if (!customer) return;
-
-  const amount = getTotal().toFixed(2);
-  if (Number(amount) <= 0) {
-    alert("Invalid order total.");
-    return;
-  }
-
-  const upiLink =
-    "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
-    "&pn=" + encodeURIComponent("MAX Men's Footwear") +
-    "&am=" + encodeURIComponent(amount) +
-    "&cu=INR&tn=" + encodeURIComponent("MAX footwear order");
-
-  window.location.href = upiLink;
-
-  // Customer returns to this page and clicks the confirmation option below.
-  document.getElementById("payButton").textContent = "I HAVE PAID — SEND ORDER";
-  document.getElementById("payButton").onclick = function() {
-    sendWhatsApp(createMessage(customer, "UPI — customer reports payment made; verify receipt"));
-  };
+if(!bag.length || total()<=0) {
+showStatus("Your shopping bag is empty.","error");
+return null;
 }
 
-renderOrder();
+return c;
+
+}
+
+// ====================================
+// ORDER DETAILS
+// ====================================
+
+function makeOrderNumber() {
+
+const d = new Date();
+
+const date =
+d.getFullYear().toString() +
+String(d.getMonth()+1).padStart(2,"0") +
+String(d.getDate()).padStart(2,"0");
+
+return "MAX-" + date + "-" +
+Math.random().toString(36).substring(2,8).toUpperCase();
+
+}
+
+function createPayload(c,method) {
+
+return {
+
+order_number:makeOrderNumber(),
+
+customer_name:c.name,
+
+mobile:c.mobile,
+
+email:c.email || null,
+
+delivery_address:c.address,
+
+city:c.city,
+
+state:c.state,
+
+pincode:c.pincode,
+
+items:bag.map(item=>({
+
+name:item.name || item.product_name || "MAX Footwear",
+
+product_id:item.id || null,
+
+size:item.size || null,
+
+quantity:quantity(item),
+
+unit_price:price(item),
+
+line_total:price(item)*quantity(item)
+
+})),
+
+total_amount:Number(total().toFixed(2)),
+
+payment_method:method,
+
+payment_status:
+method==="COD" ? "cash_on_delivery" : "pending",
+
+order_status:"new"
+
+};
+
+}
+
+// ====================================
+// STATUS MESSAGE
+// ====================================
+
+function showStatus(message,type="") {
+
+$("status").className = "status show " + type;
+
+$("status").textContent = message;
+
+}
+
+// ====================================
+// CREATE ORDER IN SUPABASE
+// ====================================
+
+let submitting = false;
+let currentOrder = null;
+let currentCustomer = null;
+
+async function createOrder(method) {
+
+if(submitting) return false;
+
+const c = getCustomer();
+
+if(!c) return false;
+
+submitting = true;
+
+$("placeOrder").disabled = true;
+$("placeOrder").textContent = "SAVING ORDER...";
+
+try {
+
+const payload = createPayload(c,method);
+
+const {data,error} = await db
+.from("orders")
+.insert(payload)
+.select("order_number")
+.single();
+
+if(error) throw error;
+
+currentOrder = payload.order_number;
+currentCustomer = c;
+
+sessionStorage.setItem("maxPendingOrder",JSON.stringify({
+order:currentOrder,
+customer:c,
+method:method,
+amount:total()
+}));
+
+localStorage.removeItem("maxBag");
+
+bag = [];
+
+renderBag();
+
+return true;
+
+} catch(error) {
+
+showStatus(
+"Order could not be saved: " + error.message +
+". Please contact MAX support before trying again.",
+"error"
+);
+
+submitting = false;
+
+$("placeOrder").disabled = false;
+
+$("placeOrder").textContent =
+method==="COD" ? "PLACE COD ORDER" : "CONTINUE TO PAYMENT";
+
+return false;
+
+}
+
+}
+
+// ====================================
+// UPI PAYMENT LINK
+// ====================================
+
+function makeUPILink() {
+
+const amount = total().toFixed(2);
+
+const params = new URLSearchParams({
+
+pa:UPI_ID,
+
+pn:"MAX Men's Footwear",
+
+am:amount,
+
+cu:"INR",
+
+tn:"MAX footwear order"
+
+});
+
+return "upi://pay?" + params.toString();
+
+}
+
+function appPaymentLink(app) {
+
+const generic = makeUPILink();
+
+const query = generic.split("?")[1];
+
+if(app==="gpay") return "tez://upi/pay?" + query;
+
+if(app==="phonepe") return "phonepe://pay?" + query;
+
+if(app==="paytm") return "paytmmp://pay?" + query;
+
+return generic;
+
+}
+
+// ====================================
+// WHATSAPP ORDER REFERENCE
+// ====================================
+
+function sendWhatsApp() {
+
+const saved = JSON.parse(
+sessionStorage.getItem("maxPendingOrder") || "null"
+);
+
+if(!saved) return;
+
+const c = saved.customer;
+
+const message = `Hello MAX!
+
+I have completed the UPI payment process and request payment verification.
+
+ORDER NUMBER: ${saved.order}
+
+CUSTOMER: ${c.name}
+
+MOBILE: ${c.mobile}
+
+TOTAL: ${money(saved.amount)}
+
+PAYMENT METHOD: UPI (${selectedApp})
+
+Please verify my payment and confirm my order.
+
+Thank you!`;
+
+window.open(
+"https://wa.me/" + WHATSAPP +
+"?text=" + encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+// ====================================
+// COD / UPI CHECKOUT
+// ====================================
+
+async function checkout() {
+
+const method = document.querySelector(
+'input[name="method"]:checked'
+).value;
+
+const saved = await createOrder(method);
+
+if(!saved) return;
+
+if(method==="COD") {
+
+showStatus(
+"Your COD order has been submitted successfully!\n\nOrder Number: " +
+currentOrder +
+"\n\nMAX will review your order and contact you if needed.",
+"success"
+);
+
+$("placeOrder").textContent = "ORDER SUBMITTED";
+
+return;
+
+}
+
+// UPI ORDER
+
+showStatus(
+"Your order " + currentOrder +
+" has been saved.\n\nOpening your selected UPI app. Complete payment and return to this page.",
+"success"
+);
+
+$("placeOrder").textContent = "OPENING PAYMENT APP";
+
+const link = appPaymentLink(selectedApp);
+
+const paymentWindow = window.open(link,"_blank");
+
+if(!paymentWindow) {
+window.location.href = link;
+}
+
+$("placeOrder").textContent = "PAYMENT INITIATED";
+
+$("placeOrder").disabled = true;
+
+$("status").insertAdjacentHTML(
+"beforeend",
+'<br><br><strong>After paying, use the button below to notify MAX.</strong>'
+);
+
+$("status").insertAdjacentHTML(
+"beforeend",
+'<button type="button" class="secondary" onclick="sendWhatsApp()">I HAVE PAID — NOTIFY MAX</button>'
+);
+
+}
+
+$("placeOrder").addEventListener("click",checkout);
+
+// ====================================
+// INITIALIZE
+// ====================================
+
+renderBag();
+
 </script>
+
 </body>
 </html>
